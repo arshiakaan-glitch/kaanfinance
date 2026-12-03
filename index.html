@@ -1,4 +1,4 @@
-  <!DOCTYPE html>
+<!DOCTYPE html>
 
 <html lang="en">
 
@@ -14,83 +14,349 @@
 
 <style>
 
-:root{--bg:#0b1220;--panel:#121d30;--panel2:#1a2940;--text:#edf3ff;--muted:#91a2bd;--line:#293a55;--blue:#398df0;--green:#24c78b;--red:#ff6878}
+:root{
 
-.light{--bg:#f2f5fa;--panel:#fff;--panel2:#edf2f8;--text:#17243a;--muted:#65758d;--line:#dce4ef;--blue:#176bd1;--green:#07865a;--red:#d9364b}
+  --bg:#0b1220;
+
+  --panel:#121d30;
+
+  --panel2:#1b2940;
+
+  --text:#edf3ff;
+
+  --muted:#91a2bd;
+
+  --line:#293a55;
+
+  --blue:#398df0;
+
+  --green:#24c78b;
+
+  --red:#ff6878;
+
+}
+
+.light{
+
+  --bg:#f2f5fa;
+
+  --panel:#ffffff;
+
+  --panel2:#edf2f8;
+
+  --text:#17243a;
+
+  --muted:#65758d;
+
+  --line:#dce4ef;
+
+  --blue:#176bd1;
+
+  --green:#07865a;
+
+  --red:#d9364b;
+
+}
 
 *{box-sizing:border-box}
 
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+body{
 
-header{background:var(--panel);border-bottom:1px solid var(--line);padding:16px 4%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+  margin:0;
 
-.brand{font-weight:900;letter-spacing:1px;font-size:19px}.brand span{color:var(--blue)}
+  background:var(--bg);
+
+  color:var(--text);
+
+  font-family:Arial,Helvetica,sans-serif;
+
+}
+
+header{
+
+  background:var(--panel);
+
+  border-bottom:1px solid var(--line);
+
+  padding:17px 4%;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+  position:sticky;
+
+  top:0;
+
+  z-index:10;
+
+}
+
+.brand{
+
+  font-size:19px;
+
+  font-weight:900;
+
+  letter-spacing:1px;
+
+}
+
+.brand span{color:var(--blue)}
 
 button,input,select{font:inherit}
 
 button{cursor:pointer}
 
-nav{display:flex;gap:7px;overflow-x:auto;padding:12px 4%;border-bottom:1px solid var(--line)}
+.theme,.secondary{
 
-nav button,.secondary,.theme{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 14px;white-space:nowrap}
+  background:var(--panel2);
 
-nav button.active,.primary{background:var(--blue);color:white;border-color:var(--blue)}
+  color:var(--text);
 
-main{max-width:1150px;margin:auto;padding:24px 4% 55px}
+  border:1px solid var(--line);
 
-.page{display:none}.page.active{display:block}
+  padding:10px 14px;
 
-h1{font-size:29px;margin:5px 0 8px}h2{font-size:20px;margin:5px 0 15px}
+  border-radius:10px;
+
+}
+
+nav{
+
+  display:flex;
+
+  gap:8px;
+
+  overflow-x:auto;
+
+  padding:12px 4%;
+
+  border-bottom:1px solid var(--line);
+
+}
+
+nav button{
+
+  white-space:nowrap;
+
+  background:var(--panel);
+
+  color:var(--muted);
+
+  border:1px solid var(--line);
+
+  padding:11px 15px;
+
+  border-radius:10px;
+
+}
+
+nav button.active{
+
+  background:var(--blue);
+
+  color:white;
+
+  border-color:var(--blue);
+
+}
+
+main{
+
+  max-width:1150px;
+
+  margin:auto;
+
+  padding:25px 4% 55px;
+
+}
+
+.page{display:none}
+
+.page.active{display:block}
+
+h1{font-size:29px;margin:5px 0 8px}
+
+h2{font-size:20px;margin:5px 0 15px}
 
 p{color:var(--muted);line-height:1.6}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px;margin:18px 0}
+.grid{
 
-.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:14px;min-width:0}
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+
+  gap:14px;
+
+  margin:18px 0;
+
+}
+
+.card{
+
+  background:var(--panel);
+
+  border:1px solid var(--line);
+
+  border-radius:15px;
+
+  padding:19px;
+
+  margin-bottom:14px;
+
+  min-width:0;
+
+}
 
 small,.muted,.status{color:var(--muted)}
 
-.value{font-size:25px;font-weight:800;margin-top:12px;overflow-wrap:anywhere}
+.value{
 
-.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  font-size:26px;
 
-input,select{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:12px;border-radius:10px;min-width:0}
+  font-weight:800;
+
+  margin-top:12px;
+
+  overflow-wrap:anywhere;
+
+}
+
+.row{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:10px;
+
+  flex-wrap:wrap;
+
+}
+
+input,select{
+
+  background:var(--panel2);
+
+  color:var(--text);
+
+  border:1px solid var(--line);
+
+  padding:12px;
+
+  border-radius:10px;
+
+  min-width:0;
+
+}
 
 input{flex:1}
 
-.primary{border:0;border-radius:10px;padding:12px 17px;font-weight:bold}
+.primary{
 
-.secondary{padding:10px 14px}
+  background:var(--blue);
 
-.status{font-size:12px;margin-top:8px;line-height:1.5}
+  color:white;
+
+  border:0;
+
+  padding:12px 17px;
+
+  border-radius:10px;
+
+  font-weight:bold;
+
+}
+
+.status{
+
+  font-size:12px;
+
+  margin-top:9px;
+
+  line-height:1.5;
+
+}
 
 .tablewrap{overflow-x:auto}
 
-table{width:100%;border-collapse:collapse;min-width:430px}
+table{
 
-td,th{padding:12px;text-align:left;border-bottom:1px solid var(--line)}
+  width:100%;
+
+  border-collapse:collapse;
+
+  min-width:400px;
+
+}
+
+th,td{
+
+  text-align:left;
+
+  padding:13px;
+
+  border-bottom:1px solid var(--line);
+
+}
 
 th{color:var(--muted);font-size:13px}
 
-.good{color:var(--green)}.bad{color:var(--red)}
+.clock{
 
-canvas{width:100%;height:240px;background:var(--panel2);border-radius:10px}
+  font-size:25px;
 
-.clock{font-size:23px;font-weight:bold;margin-top:10px}
+  font-weight:800;
 
-.chatbox{height:380px;overflow:auto;background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:13px;margin:14px 0}
+  margin-top:12px;
 
-.msg{padding:12px 14px;border-radius:12px;margin:9px 0;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+  letter-spacing:1px;
 
-.user{background:var(--blue);color:white;margin-left:auto}
+}
 
-.bot{background:var(--panel);border:1px solid var(--line)}
+.clock-date{
 
-a{color:var(--blue)}
+  color:var(--muted);
 
-footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid var(--line)}
+  margin-top:7px;
 
-@media(max-width:600px){.brand{font-size:15px}h1{font-size:25px}.value{font-size:22px}}
+  font-size:13px;
+
+}
+
+a{color:var(--blue);text-decoration:none}
+
+a:hover{text-decoration:underline}
+
+.news-title{font-size:18px;font-weight:bold}
+
+footer{
+
+  text-align:center;
+
+  color:var(--muted);
+
+  padding:25px;
+
+  border-top:1px solid var(--line);
+
+}
+
+button:disabled{opacity:.5;cursor:not-allowed}
+
+@media(max-width:600px){
+
+  .brand{font-size:15px}
+
+  h1{font-size:25px}
+
+  .value{font-size:23px}
+
+}
 
 </style>
 
@@ -106,21 +372,17 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid va
 
 </header>
 
-<nav id="navigation">
+<nav>
 
   <button class="active" data-page="home">Home</button>
 
-  <button data-page="markets">Markets</button>
+  <button data-page="currencies">Currencies</button>
 
-  <button data-page="ai">KAAN AI</button>
-
-  <button data-page="economy">Economy</button>
-
-  <button data-page="portfolio">Portfolio</button>
+  <button data-page="converter">Converter</button>
 
   <button data-page="clocks">World Clocks</button>
 
-  <button data-page="news">News</button>
+  <button data-page="news">Financial News</button>
 
   <button data-page="about">About</button>
 
@@ -128,35 +390,71 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid va
 
 <main>
 
+<!-- HOME -->
+
 <section class="page active" id="home">
 
   <h1>Financial Overview</h1>
 
-  <p>Financial markets, exchange rates and economic information.</p>
+  <p>Welcome to KAAN ATAŞ FINANCE. Your financial information platform.</p>
 
   <div class="grid">
 
-    <div class="card"><small>USD / TRY</small><div class="value" id="homeUSD">Loading...</div><div class="status" id="usdStatus"></div></div>
+    <div class="card">
 
-    <div class="card"><small>EUR / TRY</small><div class="value" id="homeEUR">Loading...</div><div class="status" id="eurStatus"></div></div>
+      <small>USD / TRY</small>
 
-    <div class="card"><small>GBP / TRY</small><div class="value" id="homeGBP">Loading...</div><div class="status" id="gbpStatus"></div></div>
+      <div class="value" id="homeUSD">Loading...</div>
 
-    <div class="card"><small>Bitcoin / USD</small><div class="value" id="homeBTC">Loading...</div><div class="status" id="btcStatus"></div></div>
+    </div>
+
+    <div class="card">
+
+      <small>EUR / TRY</small>
+
+      <div class="value" id="homeEUR">Loading...</div>
+
+    </div>
+
+    <div class="card">
+
+      <small>GBP / TRY</small>
+
+      <div class="value" id="homeGBP">Loading...</div>
+
+    </div>
+
+    <div class="card">
+
+      <small>USD / EUR</small>
+
+      <div class="value" id="homeUSDEUR">Loading...</div>
+
+    </div>
 
   </div>
 
   <div class="card">
 
-    <h2>Welcome to KAAN ATAŞ FINANCE</h2>
+    <h2>Market Information</h2>
 
-    <p>Explore currency markets, economic indicators, financial news and your virtual portfolio. You can also ask KAAN AI questions about finance and economics.</p>
+    <p id="lastUpdated">Waiting for exchange rates...</p>
+
+    <button class="primary" id="homeRefresh">Refresh Prices</button>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Explore KAAN ATAŞ FINANCE</h2>
+
+    <p>Check currency prices, convert currencies, follow international time zones and read financial news.</p>
 
     <div class="row">
 
-      <button class="primary" onclick="showPage('markets')">Explore Markets</button>
+      <button class="primary" onclick="showPage('currencies')">View Currencies</button>
 
-      <button class="secondary" onclick="showPage('ai')">Ask KAAN AI</button>
+      <button class="secondary" onclick="showPage('converter')">Convert Money</button>
 
     </div>
 
@@ -164,33 +462,13 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid va
 
 </section>
 
-<section class="page" id="markets">
+<!-- CURRENCIES -->
 
-  <h1>Markets</h1>
+<section class="page" id="currencies">
 
-  <p>Exchange rates are provided by Frankfurter. Rates may be delayed.</p>
+  <h1>Currency Markets</h1>
 
-  <div class="card">
-
-    <h2>Currency Converter</h2>
-
-    <div class="row">
-
-      <input id="amount" type="number" value="1" min="0" step="any">
-
-      <select id="fromCurrency"></select>
-
-      <span>to</span>
-
-      <select id="toCurrency"></select>
-
-      <button class="primary" id="convertBtn">Convert</button>
-
-    </div>
-
-    <div class="value" id="conversionResult">Loading rates...</div>
-
-  </div>
+  <p>Exchange rates based on the US Dollar. Rates are reference rates and may be delayed.</p>
 
   <div class="card">
 
@@ -198,211 +476,263 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid va
 
       <h2>Exchange Rates</h2>
 
-      <button class="secondary" id="refreshRates">Refresh</button>
+      <button class="primary" id="refreshRates">Refresh</button>
 
     </div>
 
-    <input id="currencySearch" placeholder="Search currency code...">
+    <input id="currencySearch" placeholder="Search currency...">
 
-    <div class="tablewrap">
+    <div class="tablewrap" style="margin-top:15px">
 
       <table>
 
-        <thead><tr><th>Currency</th><th>Rate per USD</th></tr></thead>
+        <thead>
 
-        <tbody id="ratesTable"><tr><td colspan="2">Loading...</td></tr></tbody>
+          <tr>
+
+            <th>Currency</th>
+
+            <th>Code</th>
+
+            <th>Value per 1 USD</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody id="ratesTable">
+
+          <tr><td colspan="3">Loading rates...</td></tr>
+
+        </tbody>
 
       </table>
 
     </div>
 
-    <div class="status" id="ratesUpdated"></div>
-
-  </div>
-
-  <div class="card">
-
-    <h2>USD / TRY History</h2>
-
-    <canvas id="rateChart" width="900" height="260"></canvas>
-
-    <div class="status" id="chartStatus">Loading historical data...</div>
-
-  </div>
-
-  <div class="grid">
-
-    <div class="card"><small>Gold market information</small><p><a href="https://www.gold.org/" target="_blank" rel="noopener">World Gold Council</a></p></div>
-
-    <div class="card"><small>Silver market information</small><p><a href="https://silverinstitute.org/" target="_blank" rel="noopener">Silver Institute</a></p></div>
-
-    <div class="card"><small>Oil market information</small><p><a href="https://www.eia.gov/" target="_blank" rel="noopener">U.S. Energy Information Administration</a></p></div>
-
-    <div class="card"><small>Cryptocurrency information</small><p><a href="https://www.coingecko.com/" target="_blank" rel="noopener">CoinGecko</a></p></div>
+    <div class="status" id="ratesStatus"></div>
 
   </div>
 
 </section>
 
-<section class="page" id="ai">
+<!-- CONVERTER -->
 
-  <h1>KAAN AI</h1>
+<section class="page" id="converter">
 
-  <p>Your AI assistant for finance, economics, markets and learning. Ask in Turkish, Persian or English.</p>
+  <h1>Currency Converter</h1>
 
-  <div class="card">
-
-    <div class="row"><strong>KAAN AI Assistant</strong><span class="status">Gemini AI</span></div>
-
-    <div class="chatbox" id="chatbox">
-
-      <div class="msg bot">Hello! I am KAAN AI. How can I help you today?</div>
-
-    </div>
-
-    <form id="chatForm" class="row">
-
-      <input id="chatInput" maxlength="1200" placeholder="Write your question..." autocomplete="off" required>
-
-      <button class="primary" id="sendBtn" type="submit">Send</button>
-
-    </form>
-
-    <div class="status" id="aiStatus">AI connection needs to be configured with the secure Worker address.</div>
-
-    <button class="secondary" id="clearChat" style="margin-top:12px">Clear chat</button>
-
-  </div>
-
-</section>
-
-<section class="page" id="economy">
-
-  <h1>Economy</h1>
-
-  <p>Latest available annual indicators from the World Bank. These are not real-time market prices.</p>
-
-  <div class="grid">
-
-    <div class="card"><small>Türkiye - Inflation</small><div class="value" id="trInflation">Loading...</div><div class="status" id="trInflationYear"></div></div>
-
-    <div class="card"><small>Türkiye - GDP Growth</small><div class="value" id="trGDP">Loading...</div><div class="status" id="trGDPYear"></div></div>
-
-    <div class="card"><small>United States - Inflation</small><div class="value" id="usInflation">Loading...</div><div class="status" id="usInflationYear"></div></div>
-
-    <div class="card"><small>United States - GDP Growth</small><div class="value" id="usGDP">Loading...</div><div class="status" id="usGDPYear"></div></div>
-
-  </div>
-
-  <p>Source: <a href="https://data.worldbank.org/" target="_blank" rel="noopener">World Bank Open Data</a></p>
-
-</section>
-
-<section class="page" id="portfolio">
-
-  <h1>Virtual Portfolio</h1>
-
-  <p>Practice tracking a virtual portfolio. This is a personal tracking tool, not a real brokerage account.</p>
+  <p>Convert between major international currencies.</p>
 
   <div class="card">
 
-    <h2>Add an Asset</h2>
+    <h2>Convert Currency</h2>
+
+    <label>Amount</label>
+
+    <input id="amount" type="number" min="0" step="any" value="100" style="width:100%;margin:8px 0 16px">
 
     <div class="row">
 
-      <input id="assetName" placeholder="Asset name (e.g. USD)" maxlength="20">
+      <div style="flex:1;min-width:120px">
 
-      <input id="assetQty" type="number" min="0" step="any" placeholder="Quantity">
+        <small>From</small>
 
-      <input id="assetPrice" type="number" min="0" step="any" placeholder="Purchase price">
+        <select id="fromCurrency" style="width:100%;margin-top:7px"></select>
 
-      <button class="primary" id="addAsset">Add</button>
+      </div>
 
-    </div>
+      <div style="flex:1;min-width:120px">
 
-  </div>
+        <small>To</small>
 
-  <div class="card">
+        <select id="toCurrency" style="width:100%;margin-top:7px"></select>
 
-    <div class="row" style="justify-content:space-between"><h2>My Assets</h2><button class="secondary" id="clearPortfolio">Clear portfolio</button></div>
-
-    <div class="tablewrap">
-
-      <table><thead><tr><th>Asset</th><th>Quantity</th><th>Purchase price</th><th>Total</th><th></th></tr></thead>
-
-      <tbody id="portfolioTable"></tbody></table>
+      </div>
 
     </div>
 
-    <div class="value" id="portfolioTotal">Total: 0</div>
+    <button class="primary" id="convertBtn" style="margin-top:18px;width:100%">Convert</button>
+
+    <div class="card" style="margin-top:18px;background:var(--panel2)">
+
+      <small>Converted Amount</small>
+
+      <div class="value" id="conversionResult">Waiting for rates...</div>
+
+      <div class="status" id="conversionStatus"></div>
+
+    </div>
 
   </div>
 
 </section>
+
+<!-- CLOCKS -->
 
 <section class="page" id="clocks">
 
   <h1>World Clocks</h1>
 
-  <p>Local time in major financial centres.</p>
+  <p>Current local time in major international financial centres.</p>
 
-  <div class="grid" id="clockGrid">
+  <div class="grid">
 
-    <div class="card"><small>Istanbul</small><div class="clock" id="clockIstanbul">--:--:--</div></div>
+    <div class="card">
 
-    <div class="card"><small>Tehran</small><div class="clock" id="clockTehran">--:--:--</div></div>
+      <small>Istanbul · Türkiye</small>
 
-    <div class="card"><small>New York</small><div class="clock" id="clockNewYork">--:--:--</div></div>
+      <div class="clock" id="clockIstanbul">--:--:--</div>
 
-    <div class="card"><small>London</small><div class="clock" id="clockLondon">--:--:--</div></div>
+      <div class="clock-date" id="dateIstanbul"></div>
 
-    <div class="card"><small>Tokyo</small><div class="clock" id="clockTokyo">--:--:--</div></div>
+    </div>
 
-    <div class="card"><small>Dubai</small><div class="clock" id="clockDubai">--:--:--</div></div>
+    <div class="card">
+
+      <small>Tehran · Iran</small>
+
+      <div class="clock" id="clockTehran">--:--:--</div>
+
+      <div class="clock-date" id="dateTehran"></div>
+
+    </div>
+
+    <div class="card">
+
+      <small>New York · USA</small>
+
+      <div class="clock" id="clockNewYork">--:--:--</div>
+
+      <div class="clock-date" id="dateNewYork"></div>
+
+    </div>
+
+    <div class="card">
+
+      <small>London · UK</small>
+
+      <div class="clock" id="clockLondon">--:--:--</div>
+
+      <div class="clock-date" id="dateLondon"></div>
+
+    </div>
+
+    <div class="card">
+
+      <small>Tokyo · Japan</small>
+
+      <div class="clock" id="clockTokyo">--:--:--</div>
+
+      <div class="clock-date" id="dateTokyo"></div>
+
+    </div>
+
+    <div class="card">
+
+      <small>Dubai · UAE</small>
+
+      <div class="clock" id="clockDubai">--:--:--</div>
+
+      <div class="clock-date" id="dateDubai"></div>
+
+    </div>
 
   </div>
 
 </section>
+
+<!-- NEWS -->
 
 <section class="page" id="news">
 
   <h1>Financial News</h1>
 
-  <p>Visit trusted financial news providers for current headlines and market coverage.</p>
+  <p>Financial news and market coverage from international publishers.</p>
 
   <div class="grid">
 
-    <div class="card"><h2>Reuters</h2><p>Global business and financial news.</p><a href="https://www.reuters.com/markets/" target="_blank" rel="noopener">Open Reuters Markets</a></div>
+    <div class="card">
 
-    <div class="card"><h2>CNBC</h2><p>Markets, business and economy.</p><a href="https://www.cnbc.com/markets/" target="_blank" rel="noopener">Open CNBC Markets</a></div>
+      <div class="news-title">Reuters</div>
 
-    <div class="card"><h2>Bloomberg</h2><p>Global markets and finance.</p><a href="https://www.bloomberg.com/markets" target="_blank" rel="noopener">Open Bloomberg</a></div>
+      <p>International business, markets and financial news.</p>
 
-    <div class="card"><h2>Financial Times</h2><p>International business and economy.</p><a href="https://www.ft.com/markets" target="_blank" rel="noopener">Open Financial Times</a></div>
+      <a href="https://www.reuters.com/markets/" target="_blank" rel="noopener">Read Reuters Markets →</a>
 
-    <div class="card"><h2>Anadolu Agency</h2><p>Türkiye and international economy news.</p><a href="https://www.aa.com.tr/en/economy" target="_blank" rel="noopener">Open Anadolu Economy</a></div>
+    </div>
 
-    <div class="card"><h2>Investing.com</h2><p>Market data and financial coverage.</p><a href="https://www.investing.com/" target="_blank" rel="noopener">Open Investing.com</a></div>
+    <div class="card">
+
+      <div class="news-title">CNBC</div>
+
+      <p>Global markets, business and economy coverage.</p>
+
+      <a href="https://www.cnbc.com/markets/" target="_blank" rel="noopener">Read CNBC Markets →</a>
+
+    </div>
+
+    <div class="card">
+
+      <div class="news-title">Bloomberg</div>
+
+      <p>International finance and market analysis.</p>
+
+      <a href="https://www.bloomberg.com/markets" target="_blank" rel="noopener">Read Bloomberg →</a>
+
+    </div>
+
+    <div class="card">
+
+      <div class="news-title">Financial Times</div>
+
+      <p>Business, financial and economic reporting.</p>
+
+      <a href="https://www.ft.com/markets" target="_blank" rel="noopener">Read Financial Times →</a>
+
+    </div>
+
+    <div class="card">
+
+      <div class="news-title">Anadolu Agency</div>
+
+      <p>Türkiye and international economy news.</p>
+
+      <a href="https://www.aa.com.tr/en/economy" target="_blank" rel="noopener">Read Economy News →</a>
+
+    </div>
+
+    <div class="card">
+
+      <div class="news-title">Investing.com</div>
+
+      <p>Market information and financial coverage.</p>
+
+      <a href="https://www.investing.com/" target="_blank" rel="noopener">Visit Investing.com →</a>
+
+    </div>
 
   </div>
 
 </section>
 
+<!-- ABOUT -->
+
 <section class="page" id="about">
 
-  <h1>About</h1>
+  <h1>About Us</h1>
 
   <div class="card">
 
     <h2>KAAN ATAŞ FINANCE</h2>
 
-    <p>A financial information and learning platform designed to make market information, economic indicators and financial tools easier to explore.</p>
+    <p>An independent financial information platform designed to make currency information, currency conversion and international financial news easier to access.</p>
 
     <p><strong>Founder:</strong> Kaan Ataş</p>
 
-    <p><strong>Platform:</strong> Independent educational project</p>
+    <p><strong>Platform:</strong> Financial Information & Tools</p>
 
-    <p class="status">Market data is provided by external services. Information is for educational purposes and is not personalized investment advice.</p>
+    <p class="status">Exchange rates are provided by external services. Information is for educational purposes only and is not personalized investment advice.</p>
 
   </div>
 
@@ -410,39 +740,33 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid va
 
 </main>
 
-<footer>© 2026 KAAN ATAŞ FINANCE · Financial information and learning</footer>
+<footer>
+
+  © 2026 KAAN ATAŞ FINANCE · All Rights Reserved
+
+</footer>
 
 <script>
 
-const $ = id => document.getElementById(id);
+"use strict";
 
-const API = {
-
-  rates: "https://api.frankfurter.dev/v2",
-
-  bitcoin: "https://api.coingecko.com/api/v3",
-
-  worldbank: "https://api.worldbank.org/v2"
-
-};
-
-// Add your deployed Cloudflare Worker URL here after setting it up.
-
-const AI_WORKER_URL = "PASTE_YOUR_CLOUDFLARE_WORKER_URL_HERE";
-
-let rates = {USD:1};
-
-let currencyList = ["USD"];
-
-let historyData = [];
+/* NAVIGATION */
 
 function showPage(page){
 
-  document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".page").forEach(section=>{
 
-  document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+    section.classList.remove("active");
 
-  const target=$(page);
+  });
+
+  document.querySelectorAll("nav button").forEach(button=>{
+
+    button.classList.remove("active");
+
+  });
+
+  const target=document.getElementById(page);
 
   if(target) target.classList.add("active");
 
@@ -450,284 +774,410 @@ function showPage(page){
 
   if(navButton) navButton.classList.add("active");
 
-  if(page==="clocks") updateClocks();
-
 }
 
-document.querySelectorAll("nav button").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.page)));
+document.querySelectorAll("nav button").forEach(button=>{
 
-$("themeBtn").addEventListener("click",()=>{
+  button.addEventListener("click",()=>{
 
-  document.body.classList.toggle("light");
-
-  localStorage.setItem("kaanTheme",document.body.classList.contains("light")?"light":"dark");
-
-});
-
-if(localStorage.getItem("kaanTheme")==="light") document.body.classList.add("light");
-
-function fmt(value,digits=2){
-
-  return Number(value).toLocaleString("en-US",{minimumFractionDigits:digits,maximumFractionDigits:digits});
-
-}
-
-async function loadRates(){
-
-  $("ratesTable").innerHTML='<tr><td colspan="2">Loading rates...</td></tr>';
-
-  try{
-
-    const response=await fetch(API.rates+"/rates?base=USD");
-
-    if(!response.ok) throw new Error("Exchange rate service unavailable");
-
-    const data=await response.json();
-
-    if(!Array.isArray(data)||!data.length) throw new Error("No exchange rates received");
-
-    rates={USD:1};
-
-    data.forEach(item=>{if(item.quote&&Number(item.rate)>0) rates[item.quote]=Number(item.rate)});
-
-    currencyList=Object.keys(rates).sort();
-
-    $("homeUSD").textContent=rates.TRY?fmt(rates.TRY)+" TRY":"Unavailable";
-
-    $("homeEUR").textContent=rates.EUR&&rates.TRY?fmt(rates.TRY/rates.EUR)+" TRY":"Unavailable";
-
-    $("homeGBP").textContent=rates.GBP&&rates.TRY?fmt(rates.TRY/rates.GBP)+" TRY":"Unavailable";
-
-    ["usdStatus","eurStatus","gbpStatus"].forEach(id=>$(id).textContent="Latest available reference rate");
-
-    populateCurrencySelects();
-
-    renderRates();
-
-    $("ratesUpdated").textContent="Rates updated: "+new Date().toLocaleString();
-
-    convertCurrency();
-
-  }catch(error){
-
-    $("ratesTable").innerHTML='<tr><td colspan="2">Rates temporarily unavailable. Try again later.</td></tr>';
-
-    ["homeUSD","homeEUR","homeGBP"].forEach(id=>$(id).textContent="Unavailable");
-
-    console.error(error);
-
-  }
-
-}
-
-function populateCurrencySelects(){
-
-  const from=$("fromCurrency"),to=$("toCurrency");
-
-  from.innerHTML="";to.innerHTML="";
-
-  currencyList.forEach(code=>{
-
-    from.add(new Option(code,code));
-
-    to.add(new Option(code,code));
+    showPage(button.dataset.page);
 
   });
 
-  from.value="USD";to.value="TRY";
+});
+
+/* THEME */
+
+document.getElementById("themeBtn").addEventListener("click",()=>{
+
+  document.body.classList.toggle("light");
+
+  localStorage.setItem(
+
+    "kaanTheme",
+
+    document.body.classList.contains("light") ? "light" : "dark"
+
+  );
+
+});
+
+if(localStorage.getItem("kaanTheme")==="light"){
+
+  document.body.classList.add("light");
 
 }
 
-function renderRates(){
+/* CURRENCY API */
 
-  const q=$("currencySearch").value.trim().toUpperCase();
+const API_URL="https://api.frankfurter.dev/v2/rates?base=USD&quotes=TRY,EUR,GBP,JPY,CHF,CAD,AUD,CNY,INR,AED,IRR";
 
-  const rows=currencyList.filter(c=>c.includes(q)).map(c=>'<tr><td>'+c+'</td><td>'+fmt(rates[c],4)+'</td></tr>').join("");
+let rates={USD:1};
 
-  $("ratesTable").innerHTML=rows||'<tr><td colspan="2">No matching currency</td></tr>';
+let currencyNames={
+
+  USD:"US Dollar",
+
+  TRY:"Turkish Lira",
+
+  EUR:"Euro",
+
+  GBP:"British Pound",
+
+  JPY:"Japanese Yen",
+
+  CHF:"Swiss Franc",
+
+  CAD:"Canadian Dollar",
+
+  AUD:"Australian Dollar",
+
+  CNY:"Chinese Yuan",
+
+  INR:"Indian Rupee",
+
+  AED:"UAE Dirham",
+
+  IRR:"Iranian Rial"
+
+};
+
+function numberFormat(number,digits=2){
+
+  return Number(number).toLocaleString("en-US",{
+
+    minimumFractionDigits:digits,
+
+    maximumFractionDigits:digits
+
+  });
 
 }
 
-$("currencySearch").addEventListener("input",renderRates);
+async function getRates(){
 
-function convertCurrency(){
+  const response=await fetch(API_URL,{
 
-  const amount=Number($("amount").value);
+    cache:"no-store"
 
-  const from=$("fromCurrency").value,to=$("toCurrency").value;
+  });
 
-  if(!Number.isFinite(amount)||amount<0||!rates[from]||!rates[to]){
+  if(!response.ok){
 
-    $("conversionResult").textContent="Enter a valid amount";
+    throw new Error("Currency service returned an error");
+
+  }
+
+  const data=await response.json();
+
+  if(!Array.isArray(data)||data.length===0){
+
+    throw new Error("Invalid currency data");
+
+  }
+
+  const newRates={USD:1};
+
+  data.forEach(item=>{
+
+    if(item.quote && Number(item.rate)>0){
+
+      newRates[item.quote]=Number(item.rate);
+
+    }
+
+  });
+
+  if(!newRates.TRY || !newRates.EUR || !newRates.GBP){
+
+    throw new Error("Required currency rates are missing");
+
+  }
+
+  rates=newRates;
+
+  updateHome();
+
+  updateCurrencyTable();
+
+  populateConverter();
+
+  document.getElementById("ratesStatus").textContent=
+
+    "Last updated: "+new Date().toLocaleString();
+
+  document.getElementById("lastUpdated").textContent=
+
+    "Exchange rates successfully updated: "+new Date().toLocaleString();
+
+  document.getElementById("conversionStatus").textContent=
+
+    "Using the latest available reference rates.";
+
+  convertCurrency();
+
+}
+
+function updateHome(){
+
+  const usdTry=rates.TRY;
+
+  const eurTry=rates.TRY/rates.EUR;
+
+  const gbpTry=rates.TRY/rates.GBP;
+
+  const usdEur=rates.EUR;
+
+  document.getElementById("homeUSD").textContent=numberFormat(usdTry,4)+" TRY";
+
+  document.getElementById("homeEUR").textContent=numberFormat(eurTry,4)+" TRY";
+
+  document.getElementById("homeGBP").textContent=numberFormat(gbpTry,4)+" TRY";
+
+  document.getElementById("homeUSDEUR").textContent=numberFormat(usdEur,4)+" EUR";
+
+}
+
+function updateCurrencyTable(){
+
+  const search=document.getElementById("currencySearch").value.trim().toUpperCase();
+
+  const tbody=document.getElementById("ratesTable");
+
+  const currencies=Object.keys(rates)
+
+    .filter(code=>code.includes(search))
+
+    .sort();
+
+  if(!currencies.length){
+
+    tbody.innerHTML='<tr><td colspan="3">No currency found.</td></tr>';
 
     return;
 
   }
 
-  $("conversionResult").textContent=fmt(amount/rates[from]*rates[to],2)+" "+to;
+  tbody.innerHTML="";
 
-}
+  currencies.forEach(code=>{
 
-$("convertBtn").addEventListener("click",convertCurrency);
+    const row=document.createElement("tr");
 
-$("refreshRates").addEventListener("click",loadRates);
+    const name=document.createElement("td");
 
-async function loadBitcoin(){
+    name.textContent=currencyNames[code]||code;
 
-  try{
+    const symbol=document.createElement("td");
 
-    const r=await fetch(API.bitcoin+"/simple/price?ids=bitcoin&vs_currencies=usd");
+    symbol.textContent=code;
 
-    if(!r.ok) throw new Error("Bitcoin service unavailable");
+    const value=document.createElement("td");
 
-    const d=await r.json();
+    value.textContent=numberFormat(rates[code],4);
 
-    $("homeBTC").textContent=d.bitcoin?.usd?"$"+fmt(d.bitcoin.usd,0):"Unavailable";
+    row.append(name,symbol,value);
 
-    $("btcStatus").textContent="Latest available quote";
-
-  }catch(e){$("homeBTC").textContent="Unavailable";console.error(e)}
-
-}
-
-async function loadChart(){
-
-  const end=new Date(),start=new Date();
-
-  start.setDate(end.getDate()-30);
-
-  const date=d=>d.toISOString().slice(0,10);
-
-  try{
-
-    const url=API.rates+"/rates?base=USD&quotes=TRY&from="+date(start)+"&to="+date(end);
-
-    const r=await fetch(url);
-
-    if(!r.ok) throw new Error("History unavailable");
-
-    const data=await r.json();
-
-    historyData=data.filter(x=>Number(x.rate)>0).sort((a,b)=>a.date.localeCompare(b.date));
-
-    drawChart();
-
-    $("chartStatus").textContent=historyData.length+" daily observations available.";
-
-  }catch(e){$("chartStatus").textContent="Historical chart temporarily unavailable.";console.error(e)}
-
-}
-
-function drawChart(){
-
-  const canvas=$("rateChart"),ctx=canvas.getContext("2d");
-
-  const w=canvas.width,h=canvas.height;
-
-  ctx.clearRect(0,0,w,h);
-
-  if(historyData.length<2)return;
-
-  const values=historyData.map(x=>Number(x.rate));
-
-  const min=Math.min(...values),max=Math.max(...values),range=max-min||1;
-
-  ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue("--blue").trim();
-
-  ctx.lineWidth=3;ctx.beginPath();
-
-  values.forEach((v,i)=>{
-
-    const x=35+i*(w-70)/(values.length-1);
-
-    const y=h-30-((v-min)/range)*(h-65);
-
-    if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    tbody.appendChild(row);
 
   });
 
-  ctx.stroke();
+}
 
-  ctx.fillStyle=getComputedStyle(document.body).getPropertyValue("--muted").trim();
+/* CONVERTER */
 
-  ctx.font="14px Arial";
+function populateConverter(){
 
-  ctx.fillText(fmt(max,2),8,18);
+  const from=document.getElementById("fromCurrency");
 
-  ctx.fillText(fmt(min,2),8,h-12);
+  const to=document.getElementById("toCurrency");
+
+  const oldFrom=from.value;
+
+  const oldTo=to.value;
+
+  from.innerHTML="";
+
+  to.innerHTML="";
+
+  Object.keys(rates).sort().forEach(code=>{
+
+    from.add(new Option(code+" - "+(currencyNames[code]||code),code));
+
+    to.add(new Option(code+" - "+(currencyNames[code]||code),code));
+
+  });
+
+  from.value=rates[oldFrom]?oldFrom:"USD";
+
+  to.value=rates[oldTo]?oldTo:"TRY";
 
 }
 
-async function worldBank(country,indicator){
+function convertCurrency(){
 
-  const url=API.worldbank+"/country/"+country+"/indicator/"+indicator+"?format=json&per_page=20";
+  const amount=Number(document.getElementById("amount").value);
 
-  const r=await fetch(url);
+  const from=document.getElementById("fromCurrency").value;
 
-  if(!r.ok)throw new Error("World Bank unavailable");
+  const to=document.getElementById("toCurrency").value;
 
-  const data=await r.json();
+  const output=document.getElementById("conversionResult");
 
-  const rows=data?.[1]||[];
+  if(!Number.isFinite(amount)||amount<0){
 
-  const item=rows.find(x=>x.value!==null);
+    output.textContent="Enter a valid amount.";
 
-  return item?{value:item.value,year:item.date}:null;
+    return;
+
+  }
+
+  if(!rates[from]||!rates[to]){
+
+    output.textContent="Rates are not available.";
+
+    return;
+
+  }
+
+  const result=(amount/rates[from])*rates[to];
+
+  output.textContent=numberFormat(result,2)+" "+to;
 
 }
 
-async function setIndicator(country,indicator,valueId,yearId){
+document.getElementById("convertBtn").addEventListener("click",convertCurrency);
+
+document.getElementById("amount").addEventListener("input",convertCurrency);
+
+document.getElementById("fromCurrency").addEventListener("change",convertCurrency);
+
+document.getElementById("toCurrency").addEventListener("change",convertCurrency);
+
+document.getElementById("currencySearch").addEventListener("input",updateCurrencyTable);
+
+/* SAFE RATE REFRESH */
+
+async function refreshRates(){
+
+  const button=document.getElementById("refreshRates");
+
+  const homeButton=document.getElementById("homeRefresh");
+
+  button.disabled=true;
+
+  homeButton.disabled=true;
+
+  document.getElementById("ratesStatus").textContent="Updating rates...";
 
   try{
 
-    const result=await worldBank(country,indicator);
+    await getRates();
 
-    $(valueId).textContent=result?fmt(result.value,2)+"%":"Unavailable";
+  }catch(error){
 
-    $(yearId).textContent=result?"Year: "+result.year:"No recent data";
+    console.error(error);
 
-  }catch(e){$(valueId).textContent="Unavailable";$(yearId).textContent="Data service unavailable"}
+    document.getElementById("ratesStatus").textContent=
+
+      "Unable to update rates. Please try again later.";
+
+    document.getElementById("lastUpdated").textContent=
+
+      "Price service is temporarily unavailable.";
+
+    if(!Object.keys(rates).length){
+
+      document.getElementById("ratesTable").innerHTML=
+
+        '<tr><td colspan="3">Rates unavailable. Please refresh.</td></tr>';
+
+    }
+
+  }finally{
+
+    button.disabled=false;
+
+    homeButton.disabled=false;
+
+  }
 
 }
 
-function loadEconomy(){
+document.getElementById("refreshRates").addEventListener("click",refreshRates);
 
-  setIndicator("TUR","FP.CPI.TOTL.ZG","trInflation","trInflationYear");
+document.getElementById("homeRefresh").addEventListener("click",refreshRates);
 
-  setIndicator("TUR","NY.GDP.MKTP.KD.ZG","trGDP","trGDPYear");
-
-  setIndicator("USA","FP.CPI.TOTL.ZG","usInflation","usInflationYear");
-
-  setIndicator("USA","NY.GDP.MKTP.KD.ZG","usGDP","usGDPYear");
-
-}
+/* WORLD CLOCKS */
 
 const timeZones=[
 
-  ["clockIstanbul","Europe/Istanbul"],["clockTehran","Asia/Tehran"],
+  ["Istanbul","Europe/Istanbul"],
 
-  ["clockNewYork","America/New_York"],["clockLondon","Europe/London"],
+  ["Tehran","Asia/Tehran"],
 
-  ["clockTokyo","Asia/Tokyo"],["clockDubai","Asia/Dubai"]
+  ["NewYork","America/New_York"],
+
+  ["London","Europe/London"],
+
+  ["Tokyo","Asia/Tokyo"],
+
+  ["Dubai","Asia/Dubai"]
 
 ];
 
 function updateClocks(){
 
-  timeZones.forEach(([id,zone])=>{
+  const now=new Date();
 
-    $(id).textContent=new Intl.DateTimeFormat("en-GB",{
+  timeZones.forEach(([name,zone])=>{
 
-      timeZone:zone,hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false
+    document.getElementById("clock"+name).textContent=
 
-    }).format(new Date());
+      new Intl.DateTimeFormat("en-GB",{
+
+        timeZone:zone,
+
+        hour:"2-digit",
+
+        minute:"2-digit",
+
+        second:"2-digit",
+
+        hour12:false
+
+      }).format(now);
+
+    document.getElementById("date"+name).textContent=
+
+      new Intl.DateTimeFormat("en-GB",{
+
+        timeZone:zone,
+
+        day:"2-digit",
+
+        month:"short",
+
+        year:"numeric"
+
+      }).format(now);
 
   });
 
 }
 
-setInterval(updateClocks,1000);
-
 updateClocks();
 
-let portfolio=JSON.parse(localStora
+setInterval(updateClocks,1000);
+
+/* START */
+
+refreshRates();
+
+setInterval(refreshRates,10*60*1000);
+
+</script>
+
+</body>
+
+  </html>
