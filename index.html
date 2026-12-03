@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+e<!DOCTYPE html>
 
 <html lang="tr">
 
@@ -945,6 +945,572 @@ window.addEventListener("resize",drawChart);
 setLanguage(lang);
 
 loadRates();
+
+</script>
+
+<style>
+
+.extra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:15px}
+
+.extra-card{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:15px}
+
+.extra-card strong{display:block;font-size:21px;margin:10px 0;color:var(--blue)}
+
+.extra-card small{color:var(--muted)}
+
+.world-clock{font-size:24px;font-weight:bold;margin:10px 0}
+
+.extra-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+.extra-form input,.extra-form select{min-width:110px;flex:1}
+
+.extra-button{margin-top:8px}
+
+.extra-table{width:100%;border-collapse:collapse}
+
+.extra-table td,.extra-table th{padding:10px;border-bottom:1px solid var(--line);text-align:left}
+
+</style>
+
+<script>
+
+(function(){
+
+"use strict";
+
+const extraSections = `
+
+<section class="section" id="worldclock">
+
+ <h2>🌍 World Clock / Dünya Saatleri</h2>
+
+ <p class="sub">Live local time in major cities around the world.</p>
+
+ <div class="extra-grid" id="worldClockGrid"></div>
+
+</section>
+
+<section class="section" id="commodities">
+
+ <h2>🥇 Global Commodities / Emtialar</h2>
+
+ <p class="sub">Market data from independent providers. Availability may vary.</p>
+
+ <div class="extra-grid">
+
+  <div class="extra-card"><small>BITCOIN / USD</small><strong id="extraBTC">Loading...</strong><small>CoinGecko</small></div>
+
+  <div class="extra-card"><small>GOLD / USD</small><strong id="extraGold">Loading...</strong><small>Gold API</small></div>
+
+  <div class="extra-card"><small>SILVER / USD</small><strong id="extraSilver">Loading...</strong><small>Gold API</small></div>
+
+  <div class="extra-card"><small>CRUDE OIL</small><strong>Market data</strong><a href="https://www.investing.com/commodities/crude-oil" target="_blank" rel="noopener">View oil market ↗</a></div>
+
+ </div>
+
+ <p class="status" id="commodityStatus">Prices are indicative and may be delayed.</p>
+
+</section>
+
+<section class="section" id="economy">
+
+ <h2>📊 Economic Dashboard</h2>
+
+ <p class="sub">Latest available annual indicators from the World Bank.</p>
+
+ <div class="extra-grid">
+
+  <div class="extra-card"><small>Turkey inflation</small><strong id="trInflation">Loading...</strong></div>
+
+  <div class="extra-card"><small>US inflation</small><strong id="usInflation">Loading...</strong></div>
+
+  <div class="extra-card"><small>Turkey GDP growth</small><strong id="trGDP">Loading...</strong></div>
+
+  <div class="extra-card"><small>US GDP growth</small><strong id="usGDP">Loading...</strong></div>
+
+ </div>
+
+ <p class="status" id="economyStatus"></p>
+
+</section>
+
+<section class="section" id="portfolio">
+
+ <h2>💼 Virtual Portfolio / Sanal Portföy</h2>
+
+ <p class="sub">Track a sample portfolio locally in this browser. This is not a real investment account.</p>
+
+ <div class="extra-form">
+
+  <select id="portfolioAsset">
+
+   <option value="USD">USD</option>
+
+   <option value="EUR">EUR</option>
+
+   <option value="GBP">GBP</option>
+
+   <option value="BTC">BTC</option>
+
+   <option value="TRY">TRY</option>
+
+  </select>
+
+  <input id="portfolioAmount" type="number" min="0" step="any" placeholder="Amount">
+
+  <button id="portfolioAdd">Add asset</button>
+
+ </div>
+
+ <div class="result" id="portfolioTotal">Total: —</div>
+
+ <div class="table-wrap">
+
+  <table class="extra-table">
+
+   <thead><tr><th>Asset</th><th>Amount</th><th>Value in TRY</th><th>Action</th></tr></thead>
+
+   <tbody id="portfolioRows"></tbody>
+
+  </table>
+
+ </div>
+
+ <button class="extra-button" id="portfolioClear">Clear portfolio</button>
+
+</section>
+
+`;
+
+const nav=document.querySelector("nav");
+
+if(nav){
+
+ [
+
+  ["worldclock","World Clock"],
+
+  ["commodities","Commodities"],
+
+  ["economy","Economy"],
+
+  ["portfolio","Portfolio"]
+
+ ].forEach(([id,label])=>{
+
+  if(!nav.querySelector('a[href="#'+id+'"]')){
+
+   const a=document.createElement("a");
+
+   a.href="#"+id;
+
+   a.textContent=label;
+
+   nav.appendChild(a);
+
+  }
+
+ });
+
+}
+
+const about=document.getElementById("about");
+
+if(about){
+
+ about.insertAdjacentHTML("beforebegin",extraSections);
+
+}else{
+
+ document.querySelector("main")?.insertAdjacentHTML("beforeend",extraSections);
+
+}
+
+const footer=document.querySelector("footer");
+
+if(footer){
+
+ footer.innerHTML=`
+
+  <div style="font-size:20px;font-weight:bold;color:var(--text)">Thank You for Your Support</div>
+
+  <p>Thank you for visiting and supporting Kaan Finance. Your support means a lot to us. We will continue working to make the world of finance easier to follow.</p>
+
+  <p style="margin-top:22px;font-weight:bold;color:var(--text)">KAAN ATAŞ</p>
+
+  <small>Founder &amp; Developer of Kaan Finance</small>
+
+  <p><small>© ${new Date().getFullYear()} Kaan Finance. All rights reserved.</small></p>
+
+ `;
+
+}
+
+const cities=[
+
+ ["Istanbul","Europe/Istanbul"],
+
+ ["Tehran","Asia/Tehran"],
+
+ ["New York","America/New_York"],
+
+ ["London","Europe/London"],
+
+ ["Tokyo","Asia/Tokyo"],
+
+ ["Dubai","Asia/Dubai"],
+
+ ["Paris","Europe/Paris"]
+
+];
+
+function updateClocks(){
+
+ const grid=document.getElementById("worldClockGrid");
+
+ if(!grid)return;
+
+ grid.innerHTML="";
+
+ cities.forEach(([city,zone])=>{
+
+  const card=document.createElement("div");
+
+  card.className="extra-card";
+
+  const name=document.createElement("small");
+
+  name.textContent=city;
+
+  const time=document.createElement("div");
+
+  time.className="world-clock";
+
+  time.textContent=new Intl.DateTimeFormat("en-GB",{
+
+   timeZone:zone,
+
+   hour:"2-digit",
+
+   minute:"2-digit",
+
+   second:"2-digit",
+
+   hour12:false
+
+  }).format(new Date());
+
+  const date=document.createElement("small");
+
+  date.textContent=new Intl.DateTimeFormat("en-GB",{
+
+   timeZone:zone,
+
+   day:"2-digit",
+
+   month:"short",
+
+   year:"numeric"
+
+  }).format(new Date());
+
+  card.append(name,time,date);
+
+  grid.appendChild(card);
+
+ });
+
+}
+
+updateClocks();
+
+setInterval(updateClocks,1000);
+
+async function getJSON(url){
+
+ const response=await fetch(url,{cache:"no-store"});
+
+ if(!response.ok)throw new Error("HTTP "+response.status);
+
+ return response.json();
+
+}
+
+async function loadCommodities(){
+
+ const btc=document.getElementById("extraBTC");
+
+ const gold=document.getElementById("extraGold");
+
+ const silver=document.getElementById("extraSilver");
+
+ try{
+
+  const data=await getJSON(
+
+   "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd"
+
+  );
+
+  btc.textContent="$"+Number(data.bitcoin.usd).toLocaleString("en-US");
+
+ }catch(e){
+
+  btc.textContent="Unavailable";
+
+ }
+
+ try{
+
+  const data=await getJSON("https://api.gold-api.com/price/XAU");
+
+  gold.textContent="$"+Number(data.price).toLocaleString("en-US",{maximumFractionDigits:2});
+
+ }catch(e){
+
+  gold.textContent="Unavailable";
+
+ }
+
+ try{
+
+  const data=await getJSON("https://api.gold-api.com/price/XAG");
+
+  silver.textContent="$"+Number(data.price).toLocaleString("en-US",{maximumFractionDigits:3});
+
+ }catch(e){
+
+  silver.textContent="Unavailable";
+
+ }
+
+ document.getElementById("commodityStatus").textContent=
+
+  "Last checked: "+new Date().toLocaleString();
+
+}
+
+async function loadEconomy(){
+
+ const indicators=[
+
+  ["TR","FP.CPI.TOTL.ZG","trInflation"],
+
+  ["US","FP.CPI.TOTL.ZG","usInflation"],
+
+  ["TR","NY.GDP.MKTP.KD.ZG","trGDP"],
+
+  ["US","NY.GDP.MKTP.KD.ZG","usGDP"]
+
+ ];
+
+ await Promise.all(indicators.map(async([country,indicator,id])=>{
+
+  const el=document.getElementById(id);
+
+  try{
+
+   const data=await getJSON(
+
+    "https://api.worldbank.org/v2/country/"+country+
+
+    "/indicator/"+indicator+"?format=json&per_page=10"
+
+   );
+
+   const record=(data[1]||[]).find(item=>item.value!==null);
+
+   el.textContent=record?
+
+    Number(record.value).toFixed(2)+"% ("+record.date+")":
+
+    "Unavailable";
+
+  }catch(e){
+
+   el.textContent="Unavailable";
+
+  }
+
+ }));
+
+ document.getElementById("economyStatus").textContent=
+
+  "Source: World Bank · Latest available annual data";
+
+}
+
+let portfolio=[];
+
+try{
+
+ portfolio=JSON.parse(localStorage.getItem("kf_portfolio")||"[]");
+
+ if(!Array.isArray(portfolio))portfolio=[];
+
+}catch(e){
+
+ portfolio=[];
+
+}
+
+function assetTRY(asset){
+
+ if(asset==="BTC")return window.kfBTCPriceTRY||null;
+
+ if(typeof rates==="undefined")return null;
+
+ return typeof getTRY==="function"?getTRY(asset):null;
+
+}
+
+function renderPortfolio(){
+
+ const body=document.getElementById("portfolioRows");
+
+ const totalEl=document.getElementById("portfolioTotal");
+
+ if(!body||!totalEl)return;
+
+ body.innerHTML="";
+
+ let total=0;
+
+ portfolio.forEach((item,index)=>{
+
+  const value=assetTRY(item.asset);
+
+  const worth=value===null?null:item.amount*value;
+
+  if(worth!==null)total+=worth;
+
+  const row=document.createElement("tr");
+
+  [
+
+   item.asset,
+
+   String(item.amount),
+
+   worth===null?"Unavailable":
+
+    worth.toLocaleString("en-US",{maximumFractionDigits:2})+" ₺"
+
+  ].forEach(value=>{
+
+   const cell=document.createElement("td");
+
+   cell.textContent=value;
+
+   row.appendChild(cell);
+
+  });
+
+  const cell=document.createElement("td");
+
+  const button=document.createElement("button");
+
+  button.textContent="Remove";
+
+  button.onclick=()=>{
+
+   portfolio.splice(index,1);
+
+   savePortfolio();
+
+  };
+
+  cell.appendChild(button);
+
+  row.appendChild(cell);
+
+  body.appendChild(row);
+
+ });
+
+ totalEl.textContent=
+
+  "Total: "+total.toLocaleString("en-US",{maximumFractionDigits:2})+" ₺";
+
+}
+
+function savePortfolio(){
+
+ localStorage.setItem("kf_portfolio",JSON.stringify(portfolio));
+
+ renderPortfolio();
+
+}
+
+document.getElementById("portfolioAdd").addEventListener("click",()=>{
+
+ const asset=document.getElementById("portfolioAsset").value;
+
+ const amount=Number(document.getElementById("portfolioAmount").value);
+
+ if(!Number.isFinite(amount)||amount<=0){
+
+  alert("Please enter a valid amount.");
+
+  return;
+
+ }
+
+ portfolio.push({asset,amount});
+
+ document.getElementById("portfolioAmount").value="";
+
+ savePortfolio();
+
+});
+
+document.getElementById("portfolioClear").addEventListener("click",()=>{
+
+ if(confirm("Clear your entire virtual portfolio?")){
+
+  portfolio=[];
+
+  savePortfolio();
+
+ }
+
+});
+
+async function updateBitcoinTRY(){
+
+ try{
+
+  const data=await getJSON(
+
+   "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=try"
+
+  );
+
+  window.kfBTCPriceTRY=Number(data.bitcoin.try);
+
+ }catch(e){
+
+  window.kfBTCPriceTRY=null;
+
+ }
+
+ renderPortfolio();
+
+}
+
+loadCommodities();
+
+loadEconomy();
+
+updateBitcoinTRY();
+
+renderPortfolio();
+
+setInterval(loadCommodities,300000);
+
+setInterval(updateBitcoinTRY,300000);
+
+})();
 
 </script>
 
