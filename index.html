@@ -6,7 +6,7 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 
 <meta name="theme-color" content="#0b1220">
 
@@ -16,107 +16,109 @@
 
 :root{
 
- --bg:#0b1220;--panel:#111c2e;--panel2:#17243a;
+--bg:#0b1220;--panel:#111c2e;--soft:#1a2940;
 
- --text:#edf3ff;--muted:#91a2bb;--accent:#4e9eff;
+--text:#edf3ff;--muted:#9aabc2;--line:#293b55;
 
- --green:#25c990;--red:#ff647c;--border:#263750;
+--blue:#55a4ff;--green:#20c997;--red:#ff657a;
 
 }
 
 body.light{
 
- --bg:#f2f5fa;--panel:#fff;--panel2:#edf2f8;
+--bg:#f2f5fa;--panel:#fff;--soft:#edf2f8;
 
- --text:#17243a;--muted:#66758b;--accent:#1769d2;
+--text:#17243a;--muted:#66758b;--line:#dce4ef;
 
- --green:#07885c;--red:#d83d57;--border:#dce4ef;
+--blue:#1769d2;--green:#07885c;--red:#d83d57;
 
 }
 
 *{box-sizing:border-box}
 
+html{scroll-behavior:smooth}
+
 body{
 
- margin:0;background:var(--bg);color:var(--text);
+margin:0;background:var(--bg);color:var(--text);
 
- font-family:Arial,sans-serif;transition:.2s;
+font-family:Arial,sans-serif;transition:.2s;
 
 }
 
 header{
 
- position:sticky;top:0;z-index:10;background:var(--panel);
+position:sticky;top:0;z-index:10;background:var(--panel);
 
- border-bottom:1px solid var(--border);padding:15px 5%;
+border-bottom:1px solid var(--line);
 
- display:flex;align-items:center;justify-content:space-between;
+padding:15px 5%;display:flex;justify-content:space-between;
 
- gap:12px;flex-wrap:wrap;
+align-items:center;gap:12px;flex-wrap:wrap;
 
 }
 
 .logo{font-size:23px;font-weight:900;letter-spacing:1px}
 
-.logo span{color:var(--accent)}
+.logo span{color:var(--blue)}
 
-.controls{display:flex;gap:8px;align-items:center}
+.controls{display:flex;gap:7px}
 
-button,select,input{
+button,input,select{
 
- background:var(--panel2);color:var(--text);
+background:var(--soft);color:var(--text);
 
- border:1px solid var(--border);border-radius:9px;
+border:1px solid var(--line);border-radius:9px;
 
- padding:10px 12px;font-size:14px;
+padding:10px 12px;font-size:14px;
 
 }
 
 button{cursor:pointer}
 
-button:hover{border-color:var(--accent)}
+button:hover{border-color:var(--blue)}
 
-.active{background:var(--accent);color:white}
+.active{background:var(--blue);color:white}
 
 nav{
 
- display:flex;gap:9px;overflow-x:auto;padding:13px 5%;
+display:flex;gap:18px;overflow-x:auto;
 
- border-bottom:1px solid var(--border);
+padding:14px 5%;border-bottom:1px solid var(--line);
 
 }
 
 nav a{color:var(--muted);text-decoration:none;white-space:nowrap;font-size:14px}
 
-nav a:hover{color:var(--accent)}
+nav a:hover{color:var(--blue)}
 
 main{max-width:1250px;margin:auto;padding:25px 5%}
 
-h1{font-size:30px;margin-bottom:8px}
+h1{font-size:30px;margin:12px 0}
 
-h2{font-size:21px;margin-top:32px}
+h2{font-size:21px;margin:0 0 15px}
 
-.sub{color:var(--muted);font-size:14px}
+.sub{color:var(--muted);font-size:13px;line-height:1.6}
 
 .cards{
 
- display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));
 
- gap:14px;margin-top:22px;
+gap:14px;margin:22px 0;
 
 }
 
 .card,.section{
 
- background:var(--panel);border:1px solid var(--border);
+background:var(--panel);border:1px solid var(--line);
 
- border-radius:15px;padding:17px;
+border-radius:15px;padding:17px;
 
 }
 
 .card small{color:var(--muted)}
 
-.price{font-size:25px;font-weight:bold;margin:12px 0}
+.price{font-size:23px;font-weight:bold;margin:12px 0}
 
 .green{color:var(--green)}
 
@@ -126,65 +128,77 @@ h2{font-size:21px;margin-top:32px}
 
 .section-head{
 
- display:flex;justify-content:space-between;align-items:center;
+display:flex;justify-content:space-between;
 
- gap:10px;flex-wrap:wrap;
+align-items:center;gap:12px;flex-wrap:wrap;
 
 }
 
-input{min-width:0}
+#search{width:100%;max-width:340px}
 
-#search{width:100%;max-width:350px}
+.table-wrap{overflow-x:auto}
 
-table{width:100%;border-collapse:collapse;margin-top:15px}
+table{width:100%;border-collapse:collapse;margin-top:14px}
 
-th,td{padding:13px 9px;text-align:left;border-bottom:1px solid var(--border)}
+th,td{
+
+padding:13px 9px;text-align:left;
+
+border-bottom:1px solid var(--line);white-space:nowrap;
+
+}
 
 th{color:var(--muted);font-size:12px}
 
 td{font-size:14px}
 
-.table-wrap{overflow-x:auto}
+.star{color:#e9b94e;background:none;border:0;font-size:20px;padding:3px}
 
-.star{color:#e9b94e;background:none;border:0;font-size:19px;padding:3px}
-
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
-
-.field{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.field{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
 
 .field input,.field select{flex:1;min-width:100px}
 
-.result{font-size:22px;font-weight:bold;margin-top:15px;color:var(--accent)}
+.result{font-size:24px;font-weight:bold;color:var(--blue);margin-top:18px}
 
 canvas{width:100%;height:230px;display:block}
 
-a{color:var(--accent)}
+.news-item{padding:14px 0;border-bottom:1px solid var(--line)}
 
-.news-item{padding:13px 0;border-bottom:1px solid var(--border)}
+.news-item a{color:var(--text);text-decoration:none;font-weight:bold}
 
-.news-item a{font-weight:bold;text-decoration:none}
+.news-item a:hover{color:var(--blue)}
 
-footer{
+.news-meta{font-size:12px;color:var(--muted);margin-top:6px}
 
- text-align:center;padding:30px 15px;color:var(--muted);
+.pill{
 
- border-top:1px solid var(--border);margin-top:40px;
+display:inline-block;border:1px solid var(--line);
+
+border-radius:30px;padding:5px 9px;color:var(--muted);font-size:11px;
 
 }
 
-.hidden{display:none}
+.status{font-size:12px;color:var(--muted);margin:12px 0}
 
-#status{font-size:12px;color:var(--muted);margin-top:10px}
+.error{color:var(--red)}
+
+footer{
+
+text-align:center;padding:30px 15px;color:var(--muted);
+
+border-top:1px solid var(--line);margin-top:40px;
+
+}
+
+footer a{color:var(--blue)}
 
 @media(max-width:600px){
 
- header{padding:13px 4%}
+header{padding:13px 4%}
 
- main{padding:20px 4%}
+main{padding:20px 4%}
 
- h1{font-size:25px}
-
- th,td{padding:10px 7px}
+h1{font-size:25px}
 
 }
 
@@ -200,11 +214,11 @@ footer{
 
  <div class="controls">
 
-  <button onclick="setLanguage('tr')" id="trBtn">TR</button>
+  <button id="trBtn" onclick="setLanguage('tr')">TR</button>
 
-  <button onclick="setLanguage('en')" id="enBtn">EN</button>
+  <button id="enBtn" onclick="setLanguage('en')">EN</button>
 
-  <button onclick="toggleTheme()" id="themeBtn">☀️</button>
+  <button id="themeBtn" onclick="toggleTheme()">☀️</button>
 
  </div>
 
@@ -212,21 +226,21 @@ footer{
 
 <nav>
 
- <a href="#home" data-i="navHome">Ana Sayfa</a>
+ <a href="#home" data-t="home">Ana Sayfa</a>
 
- <a href="#markets" data-i="navMarkets">Piyasalar</a>
+ <a href="#markets" data-t="markets">Piyasalar</a>
 
- <a href="#converter" data-i="navConverter">Döviz Çevirici</a>
+ <a href="#converter" data-t="converter">Döviz Çevirici</a>
 
- <a href="#chart" data-i="navChart">Grafik</a>
+ <a href="#chart" data-t="chart">Grafik</a>
 
- <a href="#favorites" data-i="navFavorites">Favoriler</a>
+ <a href="#favorites" data-t="favorites">Favoriler</a>
 
- <a href="#news" data-i="navNews">Ekonomi Haberleri</a>
+ <a href="#news" data-t="news">Haberler</a>
 
- <a href="#calendar" data-i="navCalendar">Ekonomik Takvim</a>
+ <a href="#calendar" data-t="calendar">Ekonomik Takvim</a>
 
- <a href="#about" data-i="navAbout">Hakkımda</a>
+ <a href="#about" data-t="about">Hakkımda</a>
 
 </nav>
 
@@ -234,15 +248,17 @@ footer{
 
 <section id="home">
 
- <h1 data-i="welcome">Finans Dünyasına Hoş Geldiniz</h1>
+ <span class="pill">PROFESSIONAL FINANCE PLATFORM</span>
 
- <p class="sub" data-i="subtitle">Piyasaları takip edin, verileri keşfedin.</p>
+ <h1 data-t="welcome">Finans Dünyasına Hoş Geldiniz</h1>
+
+ <p class="sub" data-t="subtitle">Piyasaları takip edin, verileri keşfedin.</p>
 
  <div class="cards" id="featured"></div>
 
- <div id="status">Connecting to Doviz.day...</div>
+ <div class="status" id="status">Piyasa verileri yükleniyor...</div>
 
- <p class="sub" data-i="disclaimer">Bilgilendirme amaçlıdır, yatırım tavsiyesi değildir.</p>
+ <p class="sub" data-t="disclaimer">Bilgilendirme amaçlıdır, yatırım tavsiyesi değildir.</p>
 
 </section>
 
@@ -250,11 +266,9 @@ footer{
 
  <div class="section-head">
 
-  <h2 data-i="marketsTitle">Piyasalar</h2>
+  <h2 data-t="marketsTitle">Piyasalar</h2>
 
-  <input id="search" data-placeholder="searchPlaceholder"
-
-   placeholder="Döviz veya varlık ara..." oninput="renderMarkets()">
+  <input id="search" placeholder="Varlık ara..." oninput="renderMarkets()">
 
  </div>
 
@@ -264,13 +278,13 @@ footer{
 
    <thead><tr>
 
-    <th data-i="asset">Varlık</th>
+    <th data-t="asset">Varlık</th>
 
-    <th data-i="price">Fiyat</th>
+    <th data-t="price">Fiyat</th>
 
-    <th data-i="change">Değişim</th>
+    <th data-t="change">Değişim</th>
 
-    <th data-i="favorite">Favori</th>
+    <th data-t="favorite">Favori</th>
 
    </tr></thead>
 
@@ -284,13 +298,13 @@ footer{
 
 <section id="converter" class="section">
 
- <h2 data-i="converterTitle">Döviz Çevirici</h2>
+ <h2 data-t="converterTitle">Döviz Çevirici</h2>
 
- <p class="sub" data-i="converterDesc">Canlı piyasa verileriyle hesaplama</p>
+ <p class="sub" data-t="converterDesc">Canlı piyasa verileriyle hesaplama.</p>
 
  <div class="field">
 
-  <input type="number" id="amount" value="100" min="0">
+  <input type="number" id="amount" value="100" min="0" step="any">
 
   <select id="from"></select>
 
@@ -298,11 +312,13 @@ footer{
 
   <select id="to"></select>
 
-  <button onclick="convert()" data-i="calculate">Hesapla</button>
+  <button onclick="convert()" data-t="calculate">Hesapla</button>
 
  </div>
 
  <div class="result" id="conversionResult">—</div>
+
+ <p class="sub" id="conversionNote"></p>
 
 </section>
 
@@ -310,7 +326,7 @@ footer{
 
  <div class="section-head">
 
-  <h2 data-i="chartTitle">Fiyat Grafiği</h2>
+  <h2 data-t="chartTitle">Fiyat Grafiği</h2>
 
   <select id="chartSelect" onchange="drawChart()"></select>
 
@@ -318,27 +334,31 @@ footer{
 
  <canvas id="priceChart"></canvas>
 
- <p class="sub" data-i="chartDesc">
-
-  Grafik, bu sayfada ziyaret sırasında kaydedilen fiyat gözlemlerini gösterir.
-
- </p>
+ <p class="sub" data-t="chartDesc">Grafik, tarayıcıda kaydedilen fiyat gözlemlerini gösterir.</p>
 
 </section>
 
 <section id="favorites" class="section">
 
- <h2 data-i="favoritesTitle">Favorilerim</h2>
+ <h2 data-t="favoritesTitle">Favorilerim</h2>
 
  <div class="table-wrap">
 
-  <table><thead><tr>
+  <table>
 
-   <th data-i="asset">Varlık</th><th data-i="price">Fiyat</th>
+   <thead><tr>
 
-   <th data-i="change">Değişim</th>
+    <th data-t="asset">Varlık</th>
 
-  </tr></thead><tbody id="favoriteRows"></tbody></table>
+    <th data-t="price">Fiyat</th>
+
+    <th data-t="change">Değişim</th>
+
+   </tr></thead>
+
+   <tbody id="favoriteRows"></tbody>
+
+  </table>
 
  </div>
 
@@ -346,9 +366,15 @@ footer{
 
 <section id="news" class="section">
 
- <h2 data-i="newsTitle">Ekonomi Haberleri</h2>
+ <div class="section-head">
 
- <p class="sub" data-i="newsDesc">Ekonomi gündemini güvenilir kaynaklardan takip edin.</p>
+  <h2 data-t="newsTitle">Ekonomi Haberleri</h2>
+
+  <button onclick="loadNews()" data-t="refresh">Yenile</button>
+
+ </div>
+
+ <p class="sub" data-t="newsDesc">Güncel ekonomi haberleri.</p>
 
  <div id="newsLinks"></div>
 
@@ -356,9 +382,9 @@ footer{
 
 <section id="calendar" class="section">
 
- <h2 data-i="calendarTitle">Ekonomik Takvim</h2>
+ <h2 data-t="calendarTitle">Ekonomik Takvim</h2>
 
- <p class="sub" data-i="calendarDesc">Resmî ekonomik takvim kaynaklarına erişin.</p>
+ <p class="sub" data-t="calendarDesc">Resmî ekonomik takvim kaynakları.</p>
 
  <div id="calendarLinks"></div>
 
@@ -366,19 +392,19 @@ footer{
 
 <section id="about" class="section">
 
- <h2 data-i="aboutTitle">Kurucu Hakkında</h2>
+ <h2 data-t="aboutTitle">Kurucu Hakkında</h2>
 
- <h1 style="color:var(--accent)">KAAN ATAŞ</h1>
+ <h1 style="color:var(--blue)">KAAN ATAŞ</h1>
 
- <p data-i="aboutText">
+ <p data-t="aboutText">
 
-  Kaan Finance, finansal piyasaları takip etmek ve ekonomik verileri
+ Kaan Finance, finansal piyasaları takip etmek ve ekonomik verileri
 
-  daha anlaşılır hâle getirmek amacıyla oluşturulmuş bağımsız bir projedir.
+ daha anlaşılır hâle getirmek amacıyla oluşturulmuş bağımsız bir projedir.
 
  </p>
 
- <p class="sub" data-i="aboutNote">Merak, öğrenme ve teknoloji odaklı bir proje.</p>
+ <p class="sub" data-t="aboutNote">Merak, öğrenme ve teknoloji odaklı bir proje.</p>
 
 </section>
 
@@ -388,9 +414,9 @@ footer{
 
  <strong>KAAN FINANCE</strong>
 
- <p data-i="footerText">Bağımsız finans ve piyasa takip platformu.</p>
+ <p data-t="footerText">Bağımsız finans ve piyasa takip platformu.</p>
 
- <p><a href="https://doviz.day/" target="_blank" rel="noopener">Data: Doviz.day</a></p>
+ <p><a href="https://doviz.day/" target="_blank" rel="noopener">Market data: Doviz.day</a></p>
 
  <p>© 2026 Kaan Ataş</p>
 
@@ -400,117 +426,153 @@ footer{
 
 const translations={
 
- tr:{
+tr:{
 
- navHome:"Ana Sayfa",navMarkets:"Piyasalar",navConverter:"Döviz Çevirici",
+home:"Ana Sayfa",markets:"Piyasalar",converter:"Döviz Çevirici",
 
- navChart:"Grafik",navFavorites:"Favoriler",navNews:"Ekonomi Haberleri",
+chart:"Grafik",favorites:"Favoriler",news:"Haberler",
 
- navCalendar:"Ekonomik Takvim",navAbout:"Hakkımda",
+calendar:"Ekonomik Takvim",about:"Hakkımda",
 
- welcome:"Finans Dünyasına Hoş Geldiniz",
+welcome:"Finans Dünyasına Hoş Geldiniz",
 
- subtitle:"Piyasaları takip edin, verileri keşfedin.",
+subtitle:"Piyasaları takip edin, verileri keşfedin.",
 
- disclaimer:"Bilgilendirme amaçlıdır, yatırım tavsiyesi değildir.",
+disclaimer:"Bilgilendirme amaçlıdır, yatırım tavsiyesi değildir.",
 
- marketsTitle:"Piyasalar",searchPlaceholder:"Döviz veya varlık ara...",
+marketsTitle:"Piyasalar",asset:"Varlık",price:"Fiyat",change:"Değişim",
 
- asset:"Varlık",price:"Fiyat",change:"Değişim",favorite:"Favori",
+favorite:"Favori",converterTitle:"Döviz Çevirici",
 
- converterTitle:"Döviz Çevirici",converterDesc:"Canlı piyasa verileriyle hesaplama",
+converterDesc:"Canlı piyasa verileriyle hesaplama.",
 
- calculate:"Hesapla",chartTitle:"Fiyat Grafiği",
+calculate:"Hesapla",chartTitle:"Fiyat Grafiği",
 
- chartDesc:"Grafik, bu sayfada ziyaret sırasında kaydedilen fiyat gözlemlerini gösterir.",
+chartDesc:"Grafik, tarayıcıda kaydedilen fiyat gözlemlerini gösterir.",
 
- favoritesTitle:"Favorilerim",newsTitle:"Ekonomi Haberleri",
+favoritesTitle:"Favorilerim",newsTitle:"Ekonomi Haberleri",
 
- newsDesc:"Ekonomi gündemini güvenilir kaynaklardan takip edin.",
+newsDesc:"Güncel ekonomi haberleri.",refresh:"Yenile",
 
- calendarTitle:"Ekonomik Takvim",
+calendarTitle:"Ekonomik Takvim",
 
- calendarDesc:"Resmî ekonomik takvim kaynaklarına erişin.",
+calendarDesc:"Resmî ekonomik takvim kaynakları.",
 
- aboutTitle:"Kurucu Hakkında",
+aboutTitle:"Kurucu Hakkında",
 
- aboutText:"Kaan Finance, finansal piyasaları takip etmek ve ekonomik verileri daha anlaşılır hâle getirmek amacıyla oluşturulmuş bağımsız bir projedir.",
+aboutText:"Kaan Finance, finansal piyasaları takip etmek ve ekonomik verileri daha anlaşılır hâle getirmek amacıyla oluşturulmuş bağımsız bir projedir.",
 
- aboutNote:"Merak, öğrenme ve teknoloji odaklı bir proje.",
+aboutNote:"Merak, öğrenme ve teknoloji odaklı bir proje.",
 
- footerText:"Bağımsız finans ve piyasa takip platformu.",
+footerText:"Bağımsız finans ve piyasa takip platformu.",
 
- loading:"Piyasa verileri yükleniyor...",
+loading:"Piyasa verileri yükleniyor...",updated:"Son güncelleme: ",
 
- updated:"Son güncelleme: ",error:"Veriler alınamadı. Lütfen tekrar deneyin.",
+error:"Veriler alınamadı. Tekrar deneyin.",
 
- noData:"Henüz veri yok.",noResults:"Sonuç bulunamadı.",
+noData:"Henüz veri yok.",noResults:"Sonuç bulunamadı.",
 
- news1:"Google Haberler – Ekonomi",news2:"Reuters – Piyasalar",
+conversionError:"Bu dönüşüm için yeterli veri yok.",
 
- news3:"Bloomberg – Ekonomi",cal1:"Türkiye Cumhuriyet Merkez Bankası",
+invalidAmount:"Geçerli bir miktar girin.",
 
- cal2:"ABD Merkez Bankası",cal3:"Eurostat",cal4:"ABD İş İstatistikleri Bürosu",
+newsLoading:"Haberler yükleniyor...",
 
- selectAsset:"Varlık seçin",conversionError:"Bu dönüşüm için yeterli veri yok."
+newsError:"Haberler şu anda alınamadı.",
 
- },
+chartNoData:"Grafik için henüz yeterli veri yok.",
 
- en:{
+searchPlaceholder:"Varlık ara...",
 
- navHome:"Home",navMarkets:"Markets",navConverter:"Currency Converter",
+cal1:"Türkiye Cumhuriyet Merkez Bankası",
 
- navChart:"Chart",navFavorites:"Favorites",navNews:"Economic News",
+cal2:"ABD Merkez Bankası",cal3:"Eurostat",
 
- navCalendar:"Economic Calendar",navAbout:"About",
+cal4:"ABD İş İstatistikleri Bürosu"
 
- welcome:"Welcome to the World of Finance",
+},
 
- subtitle:"Follow the markets and explore financial data.",
+en:{
 
- disclaimer:"For informational purposes only. Not investment advice.",
+home:"Home",markets:"Markets",converter:"Currency Converter",
 
- marketsTitle:"Markets",searchPlaceholder:"Search currency or asset...",
+chart:"Chart",favorites:"Favorites",news:"News",
 
- asset:"Asset",price:"Price",change:"Change",favorite:"Favorite",
+calendar:"Economic Calendar",about:"About",
 
- converterTitle:"Currency Converter",converterDesc:"Calculation using live market data",
+welcome:"Welcome to the World of Finance",
 
- calculate:"Convert",chartTitle:"Price Chart",
+subtitle:"Follow the markets and explore financial data.",
 
- chartDesc:"The chart displays price observations saved during your visits to this page.",
+disclaimer:"For informational purposes only. Not investment advice.",
 
- favoritesTitle:"My Favorites",newsTitle:"Economic News",
+marketsTitle:"Markets",asset:"Asset",price:"Price",change:"Change",
 
- newsDesc:"Follow economic developments from trusted sources.",
+favorite:"Favorite",converterTitle:"Currency Converter",
 
- calendarTitle:"Economic Calendar",
+converterDesc:"Calculation using live market data.",
 
- calendarDesc:"Access official economic calendar sources.",
+calculate:"Convert",chartTitle:"Price Chart",
 
- aboutTitle:"About the Founder",
+chartDesc:"The chart shows price observations saved in your browser.",
 
- aboutText:"Kaan Finance is an independent project created to follow financial markets and make economic data easier to understand.",
+favoritesTitle:"My Favorites",newsTitle:"Economic News",
 
- aboutNote:"A project focused on curiosity, learning and technology.",
+newsDesc:"Latest economic headlines.",refresh:"Refresh",
 
- footerText:"Independent finance and market tracking platform.",
+calendarTitle:"Economic Calendar",
 
- loading:"Loading market data...",
+calendarDesc:"Official economic calendar sources.",
 
- updated:"Last updated: ",error:"Could not load data. Please try again.",
+aboutTitle:"About the Founder",
 
- noData:"No data available yet.",noResults:"No results found.",
+aboutText:"Kaan Finance is an independent project created to follow financial markets and make economic data easier to understand.",
 
- news1:"Google News – Economy",news2:"Reuters – Markets",
+aboutNote:"A project focused on curiosity, learning and technology.",
 
- news3:"Bloomberg – Economics",cal1:"Central Bank of the Republic of Türkiye",
+footerText:"Independent finance and market tracking platform.",
 
- cal2:"Federal Reserve",cal3:"Eurostat",cal4:"US Bureau of Labor Statistics",
+loading:"Loading market data...",updated:"Last updated: ",
 
- selectAsset:"Select an asset",conversionError:"Not enough data for this conversion."
+error:"Could not load data. Please try again.",
 
- }
+noData:"No data available yet.",noResults:"No results found.",
+
+conversionError:"Not enough data for this conversion.",
+
+invalidAmount:"Enter a valid amount.",
+
+newsLoading:"Loading news...",
+
+newsError:"News could not be loaded right now.",
+
+chartNoData:"Not enough data for a chart yet.",
+
+searchPlaceholder:"Search assets...",
+
+cal1:"Central Bank of the Republic of Türkiye",
+
+cal2:"Federal Reserve",cal3:"Eurostat",
+
+cal4:"US Bureau of Labor Statistics"
+
+}
+
+};
+
+const names={
+
+USDTRY:{tr:"ABD Doları",en:"US Dollar"},
+
+EURTRY:{tr:"Euro",en:"Euro"},
+
+GBPTRY:{tr:"İngiliz Sterlini",en:"British Pound"},
+
+GRAMALTIN:{tr:"Gram Altın",en:"Gram Gold"},
+
+BTCUSD:{tr:"Bitcoin",en:"Bitcoin"},
+
+CHFTRY:{tr:"İsviçre Frangı",en:"Swiss Franc"}
 
 };
 
@@ -518,39 +580,71 @@ let lang=localStorage.getItem("kf_lang")||"tr";
 
 let rates={};
 
-let favorites=JSON.parse(localStorage.getItem("kf_favs")||"[]");
+let favorites=readStore("kf_favs",[]);
 
-let historyData=JSON.parse(localStorage.getItem("kf_history")||"{}");
+let historyData=readStore("kf_history",{});
+
+let lastUpdated=null;
+
+function readStore(key,fallback){
+
+ try{return JSON.parse(localStorage.getItem(key))??fallback}
+
+ catch(e){return fallback}
+
+}
 
 function t(key){return translations[lang][key]||key}
 
-function setLanguage(language){
+function num(value){
 
- lang=language;
+ const n=Number(value);
+
+ return Number.isFinite(n)?n:null;
+
+}
+
+function fmt(value){
+
+ return Number(value).toLocaleString(lang==="tr"?"tr-TR":"en-US",{
+
+ maximumFractionDigits:4
+
+ });
+
+}
+
+function displayName(code,item){
+
+ return names[code]?.[lang]||item.name||code;
+
+}
+
+function setLanguage(value){
+
+ lang=value;
 
  localStorage.setItem("kf_lang",lang);
 
  document.documentElement.lang=lang;
 
- document.querySelectorAll("[data-i]").forEach(el=>{
+ document.querySelectorAll("[data-t]").forEach(el=>{
 
-  el.textContent=t(el.dataset.i);
-
- });
-
- document.querySelectorAll("[data-placeholder]").forEach(el=>{
-
-  el.placeholder=t(el.dataset.placeholder);
+  el.textContent=t(el.dataset.t);
 
  });
+
+ document.getElementById("search").placeholder=t("searchPlaceholder");
 
  document.getElementById("trBtn").classList.toggle("active",lang==="tr");
 
  document.getElementById("enBtn").classList.toggle("active",lang==="en");
 
- renderMarkets();renderFavorites();renderLinks();
+ renderAll();
 
- document.getElementById("status").textContent=t("loading");
+ renderCalendar();
+
+ loadNews();
 
 }
 
@@ -564,37 +658,101 @@ function toggleTheme(){
 
  document.getElementById("themeBtn").textContent=light?"🌙":"☀️";
 
-}
-
-if(localStorage.getItem("kf_theme")==="light")toggleTheme();
-
-function formatPrice(value){
-
- return Number(value).toLocaleString(lang==="tr"?"tr-TR":"en-US",{
-
- maximumFractionDigits:4
-
- });
+ drawChart();
 
 }
 
-function getName(code,item){
+function getTRYRate(currency){
 
- if(item.name)return item.name;
+ if(currency==="TRY")return 1;
 
- return code;
+ const direct=rates[currency+"TRY"];
+
+ if(direct&&num(direct.price)>0)return num(direct.price);
+
+ const inverse=rates["TRY"+currency];
+
+ if(inverse&&num(inverse.price)>0)return 1/num(inverse.price);
+
+ return null;
+
+}
+
+function priceInTRY(item){
+
+ const price=num(item.price);
+
+ if(price===null)return null;
+
+ const currency=(item.currency||"TRY").toUpperCase();
+
+ const rate=getTRYRate(currency);
+
+ return rate===null?null:price*rate;
+
+}
+
+function changeOf(item){return num(item.change_pct)??0}
+
+async function loadRates(){
+
+ const status=document.getElementById("status");
+
+ status.textContent=t("loading");
+
+ try{
+
+  const response=await fetch("https://doviz.day/api/rates",{cache:"no-store"});
+
+  if(!response.ok)throw new Error("HTTP "+response.status);
+
+  const data=await response.json();
+
+  if(!data.rates||typeof data.rates!=="object"||Array.isArray(data.rates)){
+
+   throw new Error("Unexpected API format");
+
+  }
+
+  rates=data.rates;
+
+  lastUpdated=data.updated_at||new Date().toISOString();
+
+  saveHistory();
+
+  setupCurrencies();
+
+  renderAll();
+
+  status.textContent=t("updated")+new Date(lastUpdated).toLocaleString(
+
+   lang==="tr"?"tr-TR":"en-US"
+
+  );
+
+  status.classList.remove("error");
+
+ }catch(error){
+
+  console.error("Doviz.day:",error);
+
+  status.textContent=t("error")+" ("+error.message+")";
+
+  status.classList.add("error");
+
+ }
 
 }
 
 function saveHistory(){
 
- Object.keys(rates).forEach(code=>{
+ Object.entries(rates).forEach(([code,item])=>{
 
-  const value=Number(rates[code].price);
+  const value=priceInTRY(item);
 
-  if(!Number.isFinite(value))return;
+  if(value===null)return;
 
-  if(!historyData[code])historyData[code]=[];
+  if(!Array.isArray(historyData[code]))historyData[code]=[];
 
   const arr=historyData[code];
 
@@ -606,103 +764,69 @@ function saveHistory(){
 
   }
 
-  if(arr.length>100)arr.shift();
+  if(arr.length>150)arr.shift();
 
  });
 
- localStorage.setItem("kf_history",JSON.stringify(historyData));
+ try{localStorage.setItem("kf_history",JSON.stringify(historyData))}
 
-}
-
-async function loadRates(){
-
- document.getElementById("status").textContent=t("loading");
-
- try{
-
-  const response=await fetch("https://doviz.day/api/rates");
-
-  if(!response.ok)throw new Error("API error");
-
-  const data=await response.json();
-
-  rates=data.rates||{};
-
-  saveHistory();
-
-  renderFeatured();
-
-  renderMarkets();
-
-  renderFavorites();
-
-  setupCurrencies();
-
-  renderLinks();
-
-  drawChart();
-
-  document.getElementById("status").textContent=
-
-   t("updated")+(data.updated_at||new Date().toLocaleString());
-
- }catch(error){
-
-  document.getElementById("status").textContent=t("error");
-
- }
+ catch(e){console.warn("History storage full")}
 
 }
 
 function renderFeatured(){
 
- const featured=["USDTRY","EURTRY","GBPTRY","GRAMALTIN","BTCUSD"];
+ const box=document.getElementById("featured");
 
- const container=document.getElementById("featured");
+ box.innerHTML="";
 
- container.innerHTML="";
-
- featured.forEach(code=>{
+ ["USDTRY","EURTRY","GBPTRY","GRAMALTIN","BTCUSD"].forEach(code=>{
 
   const item=rates[code];
 
   if(!item)return;
 
-  const change=Number(item.change_pct||0);
+  const value=priceInTRY(item);
 
-  const div=document.createElement("div");
+  const card=document.createElement("div");
 
-  div.className="card";
+  card.className="card";
 
   const name=document.createElement("small");
 
-  name.textContent=getName(code,item);
+  name.textContent=displayName(code,item);
 
   const price=document.createElement("div");
 
   price.className="price";
 
-  price.textContent=formatPrice(item.price)+" "+(item.currency||"");
+  price.textContent=value===null
 
-  const movement=document.createElement("div");
+   ?fmt(item.price)+" "+(item.currency||"")
 
-  movement.className=change>=0?"green":"red";
+   :fmt(value)+" ₺";
 
-  movement.textContent=(change>0?"+":"")+change.toFixed(2)+"%";
+  const change=document.createElement("div");
 
-  div.append(name,price,movement);
+  const pct=changeOf(item);
 
-  container.appendChild(div);
+  change.className=pct>=0?"green":"red";
+
+  change.textContent=(pct>0?"+":"")+pct.toFixed(2)+"%";
+
+  card.append(name,price,change);
+
+  box.appendChild(card);
 
  });
 
 }
 
-function isFavorite(code){return favorites.includes(code)}
+function isFav(code){return favorites.includes(code)}
 
 function toggleFavorite(code){
 
- favorites=isFavorite(code)?favorites.filter(x=>x!==code):[...favorites,code];
+ favorites=isFav(code)?favorites.filter(x=>x!==code):[...favorites,code];
 
  localStorage.setItem("kf_favs",JSON.stringify(favorites));
 
@@ -712,11 +836,11 @@ function toggleFavorite(code){
 
 function renderMarkets(){
 
- const tbody=document.getElementById("marketRows");
+ const body=document.getElementById("marketRows");
 
- tbody.innerHTML="";
+ body.innerHTML="";
 
- const query=(document.getElementById("search").value||"").toLowerCase();
+ const query=document.getElementById("search").value.toLowerCase().trim();
 
  const entries=Object.entries(rates).filter(([code,item])=>
 
@@ -728,27 +852,37 @@ function renderMarkets(){
 
  if(!entries.length){
 
-  tbody.innerHTML="<tr><td colspan='4'>"+t("noResults")+"</td></tr>";
+  const row=document.createElement("tr");
 
-  return;
+  const cell=document.createElement("td");
+
+  cell.colSpan=4;cell.textContent=t("noResults");
+
+  row.appendChild(cell);body.appendChild(row);return;
 
  }
 
  entries.forEach(([code,item])=>{
 
-  const tr=document.createElement("tr");
+  const row=document.createElement("tr");
 
   const name=document.createElement("td");
 
-  name.textContent=item.name||code;
+  name.textContent=displayName(code,item);
 
   const price=document.createElement("td");
 
-  price.textContent=formatPrice(item.price)+" "+(item.currency||"");
+  const value=priceInTRY(item);
+
+  price.textContent=value===null
+
+   ?fmt(item.price)+" "+(item.currency||"")
+
+   :fmt(value)+" ₺";
 
   const change=document.createElement("td");
 
-  const pct=Number(item.change_pct||0);
+  const pct=changeOf(item);
 
   change.className=pct>=0?"green":"red";
 
@@ -756,21 +890,19 @@ function renderMarkets(){
 
   const fav=document.createElement("td");
 
-  const btn=document.createElement("button");
+  const button=document.createElement("button");
 
-  btn.className="star";
+  button.className="star";
 
-  btn.textContent=isFavorite(code)?"★":"☆";
+  button.textContent=isFav(code)?"★":"☆";
 
-  btn.setAttribute("aria-label",t("favorite"));
+  button.onclick=()=>toggleFavorite(code);
 
-  btn.onclick=()=>toggleFavorite(code);
+  fav.appendChild(button);
 
-  fav.appendChild(btn);
+  row.append(name,price,change,fav);
 
-  tr.append(name,price,change,fav);
-
-  tbody.appendChild(tr);
+  body.appendChild(row);
 
  });
 
@@ -778,9 +910,9 @@ function renderMarkets(){
 
 function renderFavorites(){
 
- const tbody=document.getElementById("favoriteRows");
+ const body=document.getElementById("favoriteRows");
 
- tbody.innerHTML="";
+ body.innerHTML="";
 
  favorites.forEach(code=>{
 
@@ -788,27 +920,39 @@ function renderFavorites(){
 
   if(!item)return;
 
-  const tr=document.createElement("tr");
+  const row=document.createElement("tr");
 
-  [item.name||code,formatPrice(item.price)+" "+(item.currency||""),
+  const value=priceInTRY(item);
 
-   (Number(item.change_pct||0)).toFixed(2)+"%"].forEach(value=>{
+  [
 
-    const td=document.createElement("td");
+   displayName(code,item),
 
-    td.textContent=value;
+   value===null?fmt(item.price)+" "+(item.currency||""):fmt(value)+" ₺",
 
-    tr.appendChild(td);
+   changeOf(item).toFixed(2)+"%"
 
-   });
+  ].forEach(text=>{
 
-  tbody.appendChild(tr);
+   const cell=document.createElement("td");
+
+   cell.textContent=text;row.appendChild(cell);
+
+  });
+
+  body.appendChild(row);
 
  });
 
- if(!tbody.children.length){
+ if(!body.children.length){
 
-  tbody.innerHTML="<tr><td colspan='3'>"+t("noData")+"</td></tr>";
+  const row=document.createElement("tr");
+
+  const cell=document.createElement("td");
+
+  cell.colSpan=3;cell.textContent=t("noData");
+
+  row.appendChild(cell);body.appendChild(row);
 
  }
 
@@ -816,17 +960,17 @@ function renderFavorites(){
 
 function setupCurrencies(){
 
- const currencies=new Set(["TRY"]);
+ const set=new Set(["TRY"]);
 
  Object.entries(rates).forEach(([code,item])=>{
 
-  if(code.endsWith("TRY"))currencies.add(code.slice(0,-3));
+  if(item.type==="forex"&&code.endsWith("TRY"))set.add(code.slice(0,-3));
 
-  if(item.currency)currencies.add(item.currency);
+  if(item.type==="forex"&&code.startsWith("TRY"))set.add(code.slice(3));
 
  });
 
- const options=[...currencies].sort();
+ const currencies=[...set].filter(x=>/^[A-Z]{3}$/.test(x)).sort();
 
  ["from","to"].forEach(id=>{
 
@@ -836,7 +980,7 @@ function setupCurrencies(){
 
   select.innerHTML="";
 
-  options.forEach(currency=>{
+  currencies.forEach(currency=>{
 
    const option=document.createElement("option");
 
@@ -846,13 +990,13 @@ function setupCurrencies(){
 
   });
 
-  if(options.includes(previous))select.value=previous;
+  if(currencies.includes(previous))select.value=previous;
 
  });
 
- document.getElementById("from").value="USD";
+ if(currencies.includes("USD"))document.getElementById("from").value="USD";
 
- document.getElementById("to").value="TRY";
+ if(currencies.includes("TRY"))document.getElementById("to").value="TRY";
 
  const chart=document.getElementById("chartSelect");
 
@@ -874,41 +1018,39 @@ function setupCurrencies(){
 
 }
 
-function getTRYRate(currency){
-
- if(currency==="TRY")return 1;
-
- const direct=rates[currency+"TRY"];
-
- if(direct)return Number(direct.price);
-
- const inverse=rates["TRY"+currency];
-
- if(inverse&&Number(inverse.price)!==0)return 1/Number(inverse.price);
-
- return null;
-
-}
-
 function convert(){
 
- const amount=Number(document.getElementById("amount").value);
+ const amount=num(document.getElementById("amount").value);
 
  const from=document.getElementById("from").value;
 
  const to=document.getElementById("to").value;
 
- const a=getTRYRate(from),b=getTRYRate(to);
+ const output=document.getElementById("conversionResult");
 
- const result=document.getElementById("conversionResult");
+ const note=document.getElementById("conversionNote");
 
- if(!Number.isFinite(amount)||amount<0||a===null||b===null){
+ if(amount===null||amount<0){
 
-  result.textContent=t("conversionError");return;
+  output.textContent=t("invalidAmount");return;
 
  }
 
- result.textContent=formatPrice(amount*a/b)+" "+to;
+ const a=getTRYRate(from),b=getTRYRate(to);
+
+ if(a===null||b===null||b===0){
+
+  output.textContent=t("conversionError");return;
+
+ }
+
+ output.textContent=fmt(amount*a/b)+" "+to;
+
+ note.textContent=lang==="tr"
+
+  ?"Kaynak: Doviz.day piyasa verileri"
+
+  :"Source: Doviz.day market data";
 
 }
 
@@ -916,104 +1058,14 @@ function drawChart(){
 
  const canvas=document.getElementById("priceChart");
 
+ if(!canvas)return;
+
  const ctx=canvas.getContext("2d");
 
- const rect=canvas.getBoundingClientRect();
+ const width=canvas.clientWidth;
+
+ const height=230;
 
  const scale=window.devicePixelRatio||1;
 
- canvas.width=rect.width*scale;
-
- canvas.height=230*scale;
-
- ctx.setTransform(scale,0,0,scale,0,0);
-
- const w=rect.width,h=230;
-
- ctx.clearRect(0,0,w,h);
-
- const code=document.getElementById("chartSelect").value;
-
- const points=historyData[code]||[];
-
- if(points.length<2){
-
-  ctx.fillStyle=getComputedStyle(document.body).getPropertyValue("--muted");
-
-  ctx.font="14px Arial";
-
-  ctx.fillText(t("noData"),15,35);
-
-  return;
-
- }
-
- const values=points.map(p=>p.price);
-
- const min=Math.min(...values),max=Math.max(...values);
-
- const range=max-min||1;
-
- ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue("--accent");
-
- ctx.lineWidth=2;ctx.beginPath();
-
- points.forEach((p,i)=>{
-
-  const x=12+i/(points.length-1)*(w-24);
-
-  const y=h-20-(p.price-min)/range*(h-40);
-
-  if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
-
- });
-
- ctx.stroke();
-
-}
-
-function renderLinks(){
-
- const news=document.getElementById("newsLinks");
-
- news.innerHTML="";
-
- const newsItems=[
-
-  ["news1","https://news.google.com/search?q=economy"],
-
-  ["news2","https://www.reuters.com/markets/"],
-
-  ["news3","https://www.bloomberg.com/markets"]
-
- ];
-
- newsItems.forEach(([key,url])=>{
-
-  const div=document.createElement("div");
-
-  div.className="news-item";
-
-  const a=document.createElement("a");
-
-  a.href=url;a.target="_blank";a.rel="noopener";
-
-  a.textContent=t(key);
-
-  div.appendChild(a);news.appendChild(div);
-
- });
-
- const calendar=document.getElementById("calendarLinks");
-
- calendar.innerHTML="";
-
- const calendarItems=[
-
-  ["cal1","https://www.tcmb.gov.tr/"],
-
-  ["cal2","https://www.federalreserve.gov/newsevents/calendar.htm"],
-
-  ["cal3","https://ec.europa.eu/eurostat"],
-
-  ["cal4","https://ww
+ canvas.width=Math.max(1,
