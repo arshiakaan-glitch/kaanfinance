@@ -1514,6 +1514,380 @@ setInterval(updateBitcoinTRY,300000);
 
 </script>
 
+<style>
+
+#kf-world-addon {
+
+  margin: 28px auto;
+
+  padding: 18px;
+
+  max-width: 1100px;
+
+  color: #eaf1ff;
+
+  background: #101b30;
+
+  border: 1px solid #263958;
+
+  border-radius: 18px;
+
+  font-family: Arial, sans-serif;
+
+}
+
+#kf-world-addon * { box-sizing: border-box; }
+
+#kf-world-addon h2 { margin: 8px 0 14px; }
+
+#kf-world-addon p { color: #aebdd4; line-height: 1.6; }
+
+.kfw-tabs { display:flex; gap:8px; flex-wrap:wrap; margin:16px 0; }
+
+.kfw-tabs button {
+
+  border:1px solid #385174; border-radius:10px;
+
+  padding:11px 15px; background:#1b2b46;
+
+  color:white; cursor:pointer;
+
+}
+
+.kfw-tabs button.active { background:#2563eb; border-color:#2563eb; }
+
+.kfw-panel { display:none; }
+
+.kfw-panel.active { display:block; }
+
+.kfw-grid {
+
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+
+  gap:12px; margin:16px 0;
+
+}
+
+.kfw-card {
+
+  background:#192943; border:1px solid #304664;
+
+  border-radius:13px; padding:16px;
+
+}
+
+.kfw-card small { color:#aebdd4; display:block; margin-bottom:9px; }
+
+.kfw-number { font-size:clamp(20px,4vw,28px); font-weight:bold; overflow-wrap:anywhere; }
+
+.kfw-links { display:grid; gap:12px; margin-top:18px; }
+
+.kfw-link {
+
+  display:block; padding:15px; border-radius:12px;
+
+  background:#192943; border:1px solid #304664;
+
+  color:#dceaff; text-decoration:none;
+
+}
+
+.kfw-link:hover { border-color:#60a5fa; }
+
+.kfw-muted { font-size:12px; color:#91a4bf !important; }
+
+#kf-world-addon a { color:#93c5fd; }
+
+</style>
+
+<div id="kf-world-addon">
+
+  <h2>🌍 Kaan Finance | World Monitor</h2>
+
+  <p>Explore global population statistics and international conflict research.</p>
+
+  <div class="kfw-tabs">
+
+    <button class="active" data-kfw-tab="population">World Population</button>
+
+    <button data-kfw-tab="conflicts">Global Conflicts</button>
+
+  </div>
+
+  <section class="kfw-panel active" id="kfw-population">
+
+    <h2>🌐 World Population</h2>
+
+    <p>Global population estimates and demographic indicators.</p>
+
+    <div class="kfw-grid">
+
+      <div class="kfw-card">
+
+        <small>Total world population</small>
+
+        <div class="kfw-number" id="kfw-total">Loading...</div>
+
+      </div>
+
+      <div class="kfw-card">
+
+        <small>Estimated population under 18</small>
+
+        <div class="kfw-number" id="kfw-under18">Loading...</div>
+
+      </div>
+
+      <div class="kfw-card">
+
+        <small>Estimated births per day</small>
+
+        <div class="kfw-number" id="kfw-births">Loading...</div>
+
+      </div>
+
+      <div class="kfw-card">
+
+        <small>Estimated deaths per day</small>
+
+        <div class="kfw-number" id="kfw-deaths">Loading...</div>
+
+      </div>
+
+      <div class="kfw-card">
+
+        <small>Estimated daily population growth</small>
+
+        <div class="kfw-number" id="kfw-growth">Loading...</div>
+
+      </div>
+
+    </div>
+
+    <p id="kfw-year" class="kfw-muted">Waiting for World Bank data...</p>
+
+    <p class="kfw-muted">
+
+      Under-18 population is an estimate: ages 0–14 plus an estimated
+
+      three-fifths of ages 15–19. Daily birth and death figures are
+
+      estimates calculated from annual rates, not live counters.
+
+    </p>
+
+    <p><a href="https://data.worldbank.org/indicator/SP.POP.TOTL?locations=1W" target="_blank" rel="noopener">World Bank population data ↗</a></p>
+
+  </section>
+
+  <section class="kfw-panel" id="kfw-conflicts">
+
+    <h2>🌐 Global Conflicts</h2>
+
+    <p>
+
+      Explore international conflict research, humanitarian updates
+
+      and verified reports from established organizations.
+
+    </p>
+
+    <div class="kfw-links">
+
+      <a class="kfw-link" href="https://ucdp.uu.se/" target="_blank" rel="noopener">
+
+        <strong>UCDP – Uppsala Conflict Data Program</strong>
+
+        <p>Research and data about organized violence and armed conflicts.</p>
+
+      </a>
+
+      <a class="kfw-link" href="https://acleddata.com/" target="_blank" rel="noopener">
+
+        <strong>ACLED – Conflict Data</strong>
+
+        <p>Conflict monitoring, research and regional data.</p>
+
+      </a>
+
+      <a class="kfw-link" href="https://www.unocha.org/" target="_blank" rel="noopener">
+
+        <strong>United Nations OCHA</strong>
+
+        <p>Humanitarian updates and information about affected communities.</p>
+
+      </a>
+
+      <a class="kfw-link" href="https://www.unhcr.org/" target="_blank" rel="noopener">
+
+        <strong>UNHCR – Refugee Agency</strong>
+
+        <p>Information about displacement, refugees and humanitarian needs.</p>
+
+      </a>
+
+    </div>
+
+    <p class="kfw-muted">
+
+      Sources are external research organizations. Their information
+
+      may have different publication dates and update schedules.
+
+    </p>
+
+  </section>
+
+</div>
+
+<script>
+
+(function () {
+
+  const root = document.getElementById("kf-world-addon");
+
+  if (!root || root.dataset.initialized === "yes") return;
+
+  root.dataset.initialized = "yes";
+
+  const buttons = root.querySelectorAll("[data-kfw-tab]");
+
+  buttons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      buttons.forEach(b => b.classList.remove("active"));
+
+      root.querySelectorAll(".kfw-panel").forEach(p => p.classList.remove("active"));
+
+      button.classList.add("active");
+
+      const panel = root.querySelector("#kfw-" + button.dataset.kfwTab);
+
+      if (panel) panel.classList.add("active");
+
+    });
+
+  });
+
+  const format = n => Number.isFinite(n)
+
+    ? Math.round(n).toLocaleString("en-US")
+
+    : "Unavailable";
+
+  async function getIndicator(code) {
+
+    const url = "https://api.worldbank.org/v2/country/WLD/indicator/" +
+
+      code + "?format=json&per_page=80";
+
+    const response = await fetch(url);
+
+    if (!response.ok) throw new Error("World Bank request failed");
+
+    const data = await response.json();
+
+    if (!Array.isArray(data) || !Array.isArray(data[1])) {
+
+      throw new Error("Invalid World Bank data");
+
+    }
+
+    return data[1].find(item => item.value !== null) || null;
+
+  }
+
+  async function loadWorldPopulation() {
+
+    try {
+
+      const codes = [
+
+        "SP.POP.TOTL",
+
+        "SP.POP.0014.TO",
+
+        "SP.POP.1519.TO",
+
+        "SP.DYN.CBRT.IN",
+
+        "SP.DYN.CDRT.IN"
+
+      ];
+
+      const results = await Promise.all(codes.map(getIndicator));
+
+      const total = results[0]?.value;
+
+      const age014 = results[1]?.value;
+
+      const age1519 = results[2]?.value;
+
+      const birthRate = results[3]?.value;
+
+      const deathRate = results[4]?.value;
+
+      if ([total, age014, age1519, birthRate, deathRate].some(v =>
+
+        v === null || v === undefined || !Number.isFinite(Number(v))
+
+      )) {
+
+        throw new Error("Some indicators are unavailable");
+
+      }
+
+      const under18 = Number(age014) + Number(age1519) * 0.6;
+
+      const births = Number(total) * Number(birthRate) / 1000 / 365;
+
+      const deaths = Number(total) * Number(deathRate) / 1000 / 365;
+
+      const growth = births - deaths;
+
+      root.querySelector("#kfw-total").textContent = format(Number(total));
+
+      root.querySelector("#kfw-under18").textContent = format(under18);
+
+      root.querySelector("#kfw-births").textContent = format(births);
+
+      root.querySelector("#kfw-deaths").textContent = format(deaths);
+
+      root.querySelector("#kfw-growth").textContent =
+
+        (growth >= 0 ? "+" : "") + format(growth);
+
+      const years = results.map(item => Number(item.date)).filter(Number.isFinite);
+
+      root.querySelector("#kfw-year").textContent =
+
+        "Latest available data year: " + Math.min(...years) +
+
+        " | Source: World Bank";
+
+    } catch (error) {
+
+      ["total", "under18", "births", "deaths", "growth"].forEach(id => {
+
+        root.querySelector("#kfw-" + id).textContent = "Unavailable";
+
+      });
+
+      root.querySelector("#kfw-year").textContent =
+
+        "Could not load data. Please try again later.";
+
+    }
+
+  }
+
+  loadWorldPopulation();
+
+})();
+
+</script>
+
 </body>
 
    </html>
