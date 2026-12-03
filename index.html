@@ -6,105 +6,91 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#101827">
 
-<title>Kaan Finance | Professional</title>
+<title>KAAN ATAŞ FINANCE</title>
 
 <style>
 
-:root {
-
- --bg:#0b1220;--panel:#111c2e;--soft:#1a2940;
-
- --text:#edf3ff;--muted:#9aabc2;--line:#293b55;
-
- --blue:#55a4ff;--green:#20c997;--red:#ff657a;
-
-}
-
-body.light {
-
- --bg:#f2f5fa;--panel:#fff;--soft:#edf2f8;
-
- --text:#17243a;--muted:#66758b;--line:#dce4ef;
-
- --blue:#1769d2;--green:#07885c;--red:#d83d57;
-
-}
+:root{--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--text:#edf3ff;--muted:#9aabc4;--accent:#55a6ff;--border:#263750;--green:#35c995;--red:#ff7777}
 
 *{box-sizing:border-box}
 
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;transition:.2s}
 
-header{position:sticky;top:0;z-index:5;background:var(--panel);padding:15px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+body.light{--bg:#f1f5fb;--panel:#fff;--panel2:#e9eff8;--text:#17243a;--muted:#62738d;--accent:#176bd1;--border:#d6e0ed}
 
-.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+header{padding:22px 16px;background:var(--panel);border-bottom:1px solid var(--border)}
 
-.logo span{color:var(--blue)}
+.header{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
 
-.controls{display:flex;gap:7px}
+.brand{font-size:21px;font-weight:800;letter-spacing:1px}
 
-button,input,select{background:var(--soft);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:14px}
+.brand span{color:var(--accent)}
 
-button{cursor:pointer}
+button,select,input{font:inherit}
 
-button:hover{border-color:var(--blue)}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:var(--accent);color:white;font-weight:bold}
 
-nav{display:flex;gap:18px;overflow-x:auto;padding:14px 5%;border-bottom:1px solid var(--line)}
+.theme{background:var(--panel2);color:var(--text)}
 
-nav a{color:var(--muted);text-decoration:none;white-space:nowrap;font-size:14px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 14px;background:var(--panel);border-bottom:1px solid var(--border)}
 
-main{max-width:1200px;margin:auto;padding:25px 5%}
+nav button{white-space:nowrap;background:var(--panel2);color:var(--muted)}
 
-h1{font-size:30px}h2{font-size:21px;margin-top:0}
+nav button.active{background:var(--accent);color:white}
 
-.sub,.muted{color:var(--muted);font-size:13px;line-height:1.6}
+main{max-width:1100px;margin:25px auto;padding:0 15px}
 
-.hero,.card,.section{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px}
+.page{display:none}
 
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:13px;margin:20px 0}
+.page.active{display:block}
 
-.price{font-size:24px;font-weight:bold;margin:12px 0}
+h1{font-size:25px;margin:5px 0 8px}
 
-.section{margin-top:18px}
+h2{font-size:19px;margin:0 0 16px}
 
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+p{color:var(--muted);line-height:1.6}
 
-.field{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:20px 0}
 
-.field input,.field select{flex:1;min-width:100px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:19px}
 
-.result{font-size:24px;font-weight:bold;color:var(--blue);margin-top:17px}
+.card small{color:var(--muted)}
 
-.table-wrap{overflow-x:auto}
+.value{font-size:25px;font-weight:800;margin-top:12px;overflow-wrap:anywhere}
 
-table{width:100%;border-collapse:collapse;margin-top:12px}
+.muted{color:var(--muted);font-size:13px}
 
-th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.status{padding:12px 15px;background:var(--panel);border:1px solid var(--border);border-radius:10px;margin:15px 0;color:var(--muted)}
 
-th{color:var(--muted);font-size:12px}
+.status.error{color:var(--red)}
 
-td{font-size:14px}
+.status.success{color:var(--green)}
 
-.star{background:none;border:0;font-size:20px;color:#e9b94e}
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:12px;overflow:hidden}
 
-.status{font-size:13px;margin:12px 0;color:var(--muted)}
+th,td{text-align:left;padding:14px;border-bottom:1px solid var(--border)}
 
-.error{color:var(--red)}
+th{color:var(--muted);font-size:13px}
 
-canvas{width:100%;height:250px;display:block}
+input,select{width:100%;padding:13px;background:var(--panel2);border:1px solid var(--border);border-radius:9px;color:var(--text);margin:7px 0 14px}
 
-.news-item{background:var(--soft);border:1px solid var(--line);padding:15px;border-radius:12px}
+label{font-size:13px;color:var(--muted)}
 
-.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.converter{max-width:550px}
 
-a{color:var(--blue)}
+.result{font-size:26px;font-weight:bold;padding:18px;background:var(--panel2);border-radius:12px;margin-top:15px;overflow-wrap:anywhere}
 
-footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid var(--line);margin-top:35px}
+.clock{font-size:27px;font-weight:bold;margin:12px 0}
 
-@media(max-width:600px){main{padding:18px 4%}header{padding:12px 4%}h1{font-size:25px}}
+.news a{display:block;text-decoration:none;color:var(--text);padding:17px;background:var(--panel);border:1px solid var(--border);border-radius:12px;margin:10px 0}
+
+.news a:hover{border-color:var(--accent)}
+
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 
 </style>
 
@@ -114,15 +100,11 @@ footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid va
 
 <header>
 
- <div class="logo">KAAN <span>FINANCE</span></div>
+ <div class="header">
 
- <div class="controls">
+  <div class="brand">KAAN ATAŞ <span>FINANCE</span></div>
 
-  <button onclick="setLanguage('tr')">TR</button>
-
-  <button onclick="setLanguage('en')">EN</button>
-
-  <button onclick="toggleTheme()" id="themeBtn">☀️</button>
+  <button class="theme" id="themeBtn">☀ / ☾</button>
 
  </div>
 
@@ -130,321 +112,213 @@ footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid va
 
 <nav>
 
- <a href="#home">Home</a>
+ <button class="active" data-page="home">Home</button>
 
- <a href="#markets">Markets</a>
+ <button data-page="currencies">Currencies</button>
 
- <a href="#converter">Converter</a>
+ <button data-page="converter">Converter</button>
 
- <a href="#chart">Chart</a>
+ <button data-page="clocks">World Clocks</button>
 
- <a href="#favorites">Favorites</a>
+ <button data-page="news">Financial News</button>
 
- <a href="#news">News</a>
-
- <a href="#calendar">Calendar</a>
-
- <a href="#about">About</a>
+ <button data-page="about">About</button>
 
 </nav>
 
 <main>
 
-<section id="home" class="hero">
+<section class="page active" id="home">
 
- <h1 data-tr="Piyasaları takip edin" data-en="Track the financial markets">Piyasaları takip edin</h1>
+ <h1>Financial Dashboard</h1>
 
- <p class="sub" data-tr="Döviz kurları, grafikler ve para birimi dönüştürme." data-en="Exchange rates, charts and currency conversion.">Döviz kurları, grafikler ve para birimi dönüştürme.</p>
+ <p>Currency rates, conversion and world time in one place.</p>
 
- <div class="cards">
+ <div id="status" class="status">Connecting to exchange rate service...</div>
 
-  <div class="card">
+ <div class="grid">
 
-   <small>USD / TRY</small>
+  <div class="card"><small>USD / TRY</small><div class="value" id="usdtry">Loading...</div></div>
 
-   <div class="price" id="usdPrice">Yükleniyor...</div>
+  <div class="card"><small>EUR / TRY</small><div class="value" id="eurtry">Loading...</div></div>
 
-   <small id="rateDate">—</small>
+  <div class="card"><small>GBP / TRY</small><div class="value" id="gbptry">Loading...</div></div>
 
-  </div>
-
-  <div class="card">
-
-   <small>EUR / TRY</small>
-
-   <div class="price" id="eurPrice">Yükleniyor...</div>
-
-  </div>
-
-  <div class="card">
-
-   <small>GBP / TRY</small>
-
-   <div class="price" id="gbpPrice">Yükleniyor...</div>
-
-  </div>
-
-  <div class="card">
-
-   <small>DATA SOURCE</small>
-
-   <div class="price" style="font-size:18px">Frankfurter</div>
-
-   <small>Free API · Daily reference rates</small>
-
-  </div>
+  <div class="card"><small>USD / EUR</small><div class="value" id="usdeur">Loading...</div></div>
 
  </div>
 
- <div id="status" class="status">Piyasa verileri yükleniyor...</div>
+ <button id="refreshBtn">Refresh Rates</button>
 
- <button onclick="loadRates()">↻ Yenile / Refresh</button>
+ <p class="muted" id="updated"></p>
 
 </section>
 
-<section id="markets" class="section">
+<section class="page" id="currencies">
 
- <div class="section-head">
+ <h1>Currency Rates</h1>
 
-  <h2>Piyasalar / Markets</h2>
+ <p>Exchange rates based on USD.</p>
 
-  <input id="search" placeholder="Search currency..." oninput="renderMarkets()">
+ <div style="overflow-x:auto">
 
- </div>
+ <table>
 
- <p class="sub">Prices are reference rates, not bank buy/sell prices.</p>
+  <thead><tr><th>Currency</th><th>Code</th><th>Rate per 1 USD</th></tr></thead>
 
- <div class="table-wrap">
+  <tbody id="ratesTable">
 
-  <table>
+   <tr><td colspan="3">Loading...</td></tr>
 
-   <thead><tr><th>Currency</th><th>Code</th><th>TRY Value</th><th>Favorite</th></tr></thead>
+  </tbody>
 
-   <tbody id="marketRows"><tr><td colspan="4">Loading...</td></tr></tbody>
-
-  </table>
+ </table>
 
  </div>
 
 </section>
 
-<section id="converter" class="section">
+<section class="page" id="converter">
 
- <h2>Döviz Çevirici / Currency Converter</h2>
+ <h1>Currency Converter</h1>
 
- <div class="field">
+ <p>Convert between supported currencies.</p>
 
-  <input id="amount" type="number" min="0" value="1">
+ <div class="card converter">
 
-  <select id="from"></select>
+  <label>Amount</label>
 
-  <select id="to"></select>
+  <input id="amount" type="number" value="1" min="0">
 
-  <button onclick="convert()">Convert</button>
+  <label>From</label>
 
- </div>
+  <select id="from">
 
- <div class="result" id="conversionResult">—</div>
+   <option>USD</option><option>TRY</option><option>EUR</option><option>GBP</option>
 
- <p class="sub" id="conversionNote">Daily reference rate</p>
+  </select>
 
-</section>
+  <label>To</label>
 
-<section id="chart" class="section">
+  <select id="to">
 
- <div class="section-head">
+   <option>TRY</option><option>USD</option><option>EUR</option><option>GBP</option>
 
-  <h2>Historical Chart</h2>
+  </select>
 
-  <div class="field">
+  <button id="convertBtn">Convert</button>
 
-   <select id="chartSelect"></select>
-
-   <select id="chartRange">
-
-    <option value="30">30 Days</option>
-
-    <option value="90">90 Days</option>
-
-    <option value="365">1 Year</option>
-
-   </select>
-
-   <button onclick="loadChart()">Show</button>
-
-  </div>
-
- </div>
-
- <canvas id="priceChart"></canvas>
-
- <div id="chartStatus" class="status"></div>
-
-</section>
-
-<section id="favorites" class="section">
-
- <h2>Favorites / Favoriler</h2>
-
- <div class="table-wrap">
-
-  <table>
-
-   <thead><tr><th>Currency</th><th>Code</th><th>TRY Value</th><th>Action</th></tr></thead>
-
-   <tbody id="favoriteRows"></tbody>
-
-  </table>
+  <div class="result" id="result">Waiting for rates...</div>
 
  </div>
 
 </section>
 
-<section id="news" class="section">
+<section class="page" id="clocks">
 
- <h2>Economic News</h2>
+ <h1>World Clocks</h1>
 
- <div class="news-grid">
+ <p>Current local time in major cities.</p>
 
-  <div class="news-item">
+ <div class="grid" id="clockGrid">
 
-   <h3>🌍 World Economy</h3>
+  <div class="card"><small>Istanbul</small><div class="clock" id="clock-istanbul">--:--:--</div><span class="muted">Türkiye</span></div>
 
-   <a href="https://news.google.com/search?q=world+economy" target="_blank" rel="noopener">Read news ↗</a>
+  <div class="card"><small>Tehran</small><div class="clock" id="clock-tehran">--:--:--</div><span class="muted">Iran</span></div>
 
-  </div>
+  <div class="card"><small>New York</small><div class="clock" id="clock-newyork">--:--:--</div><span class="muted">USA</span></div>
 
-  <div class="news-item">
+  <div class="card"><small>London</small><div class="clock" id="clock-london">--:--:--</div><span class="muted">United Kingdom</span></div>
 
-   <h3>🇹🇷 Turkey Economy</h3>
+  <div class="card"><small>Tokyo</small><div class="clock" id="clock-tokyo">--:--:--</div><span class="muted">Japan</span></div>
 
-   <a href="https://news.google.com/search?q=Turkey+economy" target="_blank" rel="noopener">Read news ↗</a>
-
-  </div>
-
-  <div class="news-item">
-
-   <h3>💱 Currency Markets</h3>
-
-   <a href="https://news.google.com/search?q=currency+markets" target="_blank" rel="noopener">Read news ↗</a>
-
-  </div>
+  <div class="card"><small>Dubai</small><div class="clock" id="clock-dubai">--:--:--</div><span class="muted">UAE</span></div>
 
  </div>
 
 </section>
 
-<section id="calendar" class="section">
+<section class="page" id="news">
 
- <h2>Economic Calendar</h2>
+ <h1>Financial News</h1>
 
- <div class="news-item">
+ <p>Open financial news from trusted publishers.</p>
 
-  <p>View current economic events and announcements.</p>
+ <div class="news">
 
-  <a href="https://www.investing.com/economic-calendar/" target="_blank" rel="noopener">Open Economic Calendar ↗</a>
+  <a href="https://www.reuters.com/markets/" target="_blank" rel="noopener">Reuters Markets ↗<div class="muted">Global financial markets and business news</div></a>
+
+  <a href="https://www.cnbc.com/markets/" target="_blank" rel="noopener">CNBC Markets ↗<div class="muted">Market updates and financial analysis</div></a>
+
+  <a href="https://www.bloomberg.com/markets" target="_blank" rel="noopener">Bloomberg Markets ↗<div class="muted">Global markets and economy</div></a>
+
+  <a href="https://www.ft.com/markets" target="_blank" rel="noopener">Financial Times ↗<div class="muted">Financial and economic reporting</div></a>
+
+  <a href="https://www.aa.com.tr/tr/ekonomi" target="_blank" rel="noopener">Anadolu Ekonomi ↗<div class="muted">Türkiye economy news</div></a>
+
+  <a href="https://www.investing.com/" target="_blank" rel="noopener">Investing.com ↗<div class="muted">Currencies, markets and financial data</div></a>
 
  </div>
 
 </section>
 
-<section id="about" class="section">
+<section class="page" id="about">
 
- <h2>About Kaan Finance</h2>
+ <h1>About</h1>
 
- <h3>KAAN ATAŞ</h3>
+ <div class="card">
 
- <p class="sub">Kaan Finance is an independent finance project for following exchange rates, converting currencies and viewing historical data.</p>
+  <h2>KAAN ATAŞ FINANCE</h2>
 
- <p class="sub">Data provider: <a href="https://frankfurter.dev/" target="_blank" rel="noopener">Frankfurter API</a></p>
+  <p>A simple financial dashboard for currency exchange, world clocks and financial news.</p>
+
+  <p>Exchange rate provider: <a href="https://www.exchangerate-api.com/" target="_blank" rel="noopener" style="color:var(--accent)">ExchangeRate-API</a>.</p>
+
+  <p class="muted">Rates are updated by the provider daily. They are informational and may differ from bank or live trading prices.</p>
+
+ </div>
 
 </section>
 
 </main>
 
-<footer>
-
- © <span id="year"></span> KAAN FINANCE · Educational information only. Not investment advice.
-
-</footer>
+<footer>KAAN ATAŞ FINANCE · Financial Information Dashboard</footer>
 
 <script>
 
 "use strict";
 
-const API="https://api.frankfurter.dev/v2";
+const API_URL = "https://open.er-api.com/v6/latest/USD";
 
-let rates={TRY:1};
+let rates = null;
 
-let rateDate="";
+const currencies = {
 
-let chartValues=[];
+ USD:"US Dollar",
 
-let favorites=[];
+ TRY:"Turkish Lira",
 
-const names={
+ EUR:"Euro",
 
- USD:"US Dollar",EUR:"Euro",GBP:"British Pound",TRY:"Turkish Lira",
-
- JPY:"Japanese Yen",CHF:"Swiss Franc",CAD:"Canadian Dollar",
-
- AUD:"Australian Dollar",CNY:"Chinese Yuan",INR:"Indian Rupee",
-
- AED:"UAE Dirham",SAR:"Saudi Riyal",RUB:"Russian Ruble",
-
- SEK:"Swedish Krona",NOK:"Norwegian Krone",DKK:"Danish Krone",
-
- PLN:"Polish Zloty",CZK:"Czech Koruna",HUF:"Hungarian Forint",
-
- KRW:"South Korean Won",SGD:"Singapore Dollar",HKD:"Hong Kong Dollar",
-
- NZD:"New Zealand Dollar",BRL:"Brazilian Real",MXN:"Mexican Peso",
-
- ZAR:"South African Rand",ILS:"Israeli Shekel",THB:"Thai Baht"
+ GBP:"British Pound"
 
 };
 
-let lang=localStorage.getItem("kf_lang")||"tr";
+const $ = id => document.getElementById(id);
 
-function setLanguage(value){
+function showStatus(message,type="") {
 
- lang=value;
+ const el=$("status");
 
- localStorage.setItem("kf_lang",value);
+ el.textContent=message;
 
- document.documentElement.lang=value;
-
- document.querySelectorAll("[data-tr]").forEach(el=>{
-
-  el.textContent=el.dataset[value];
-
- });
-
- renderMarkets();
-
- renderFavorites();
+ el.className="status "+type;
 
 }
 
-function toggleTheme(){
+function numberFormat(value) {
 
- document.body.classList.toggle("light");
-
- const light=document.body.classList.contains("light");
-
- localStorage.setItem("kf_theme",light?"light":"dark");
-
- document.getElementById("themeBtn").textContent=light?"🌙":"☀️";
-
- drawChart();
-
-}
-
-function fmt(value){
-
- return new Intl.NumberFormat(lang==="tr"?"tr-TR":"en-US",{
-
-  minimumFractionDigits:2,
+ return new Intl.NumberFormat("en-US",{
 
   maximumFractionDigits:4
 
@@ -452,497 +326,231 @@ function fmt(value){
 
 }
 
-function getTRY(code){
+async function loadRates() {
 
- if(code==="TRY")return 1;
+ showStatus("Connecting to new exchange rate service...");
 
- const value=rates[code];
+ $("usdtry").textContent="Loading...";
 
- if(!Number.isFinite(value)||value<=0)return null;
+ $("eurtry").textContent="Loading...";
 
- return 1/value;
+ $("gbptry").textContent="Loading...";
 
-}
+ $("usdeur").textContent="Loading...";
 
-async function fetchJSON(url){
+ const controller=new AbortController();
 
- const response=await fetch(url,{cache:"no-store"});
+ const timeout=setTimeout(()=>controller.abort(),15000);
 
- if(!response.ok)throw new Error("API HTTP "+response.status);
+ try {
 
- return response.json();
+  const response=await fetch(API_URL,{
 
-}
+   method:"GET",
 
-async function loadRates(){
+   cache:"no-store",
 
- const status=document.getElementById("status");
+   signal:controller.signal
 
- status.className="status";
+  });
 
- status.textContent=lang==="tr"?"Piyasa verileri yükleniyor...":"Loading market data...";
+  if(!response.ok) throw new Error("HTTP "+response.status);
 
- try{
+  const data=await response.json();
 
-  // One request for rates. Currency-name lookup is not required.
+  if(data.result!=="success" || !data.rates) {
 
-  const rows=await fetchJSON(API+"/rates?base=TRY");
-
-  if(!Array.isArray(rows)||rows.length===0){
-
-   throw new Error("Empty rate response");
+   throw new Error(data["error-type"] || "Invalid API response");
 
   }
 
-  const next={TRY:1};
+  const needed=["USD","TRY","EUR","GBP"];
 
-  rows.forEach(row=>{
+  for(const code of needed) {
 
-   if(row.base==="TRY"&&row.quote&&Number(row.rate)>0){
+   if(typeof data.rates[code]!=="number") {
 
-    next[row.quote]=Number(row.rate);
+    throw new Error("Missing currency: "+code);
 
    }
 
-  });
+  }
 
-  if(!next.USD||!next.EUR||!next.GBP){
+  rates=data.rates;
 
-   throw new Error("USD, EUR or GBP missing in API response");
+  $("usdtry").textContent=numberFormat(rates.TRY);
+
+  $("eurtry").textContent=numberFormat(rates.TRY/rates.EUR);
+
+  $("gbptry").textContent=numberFormat(rates.TRY/rates.GBP);
+
+  $("usdeur").textContent=numberFormat(rates.EUR);
+
+  $("updated").textContent="Last updated by provider: "+data.time_last_update_utc;
+
+  showStatus("Currency rates connected successfully.","success");
+
+  renderTable();
+
+  convertCurrency();
+
+ } catch(error) {
+
+  rates=null;
+
+  $("usdtry").textContent="Unavailable";
+
+  $("eurtry").textContent="Unavailable";
+
+  $("gbptry").textContent="Unavailable";
+
+  $("usdeur").textContent="Unavailable";
+
+  $("ratesTable").innerHTML='<tr><td colspan="3">Rates could not be loaded. Please press Refresh Rates.</td></tr>';
+
+  $("result").textContent="Rates unavailable.";
+
+  const message=error.name==="AbortError"
+
+   ?"Connection timed out. Check your internet."
+
+   :"Connection failed: "+error.message;
+
+  showStatus(message,"error");
+
+ } finally {
+
+  clearTimeout(timeout);
+
+ }
+
+}
+
+function renderTable() {
+
+ if(!rates) return;
+
+ $("ratesTable").innerHTML=Object.keys(currencies).map(code=>
+
+  `<tr><td>${currencies[code]}</td><td>${code}</td><td>${numberFormat(rates[code])}</td></tr>`
+
+ ).join("");
+
+}
+
+function convertCurrency() {
+
+ if(!rates) {
+
+  $("result").textContent="Rates unavailable. Refresh first.";
+
+  return;
+
+ }
+
+ const amount=Number($("amount").value);
+
+ const from=$("from").value;
+
+ const to=$("to").value;
+
+ if(!Number.isFinite(amount) || amount<0) {
+
+  $("result").textContent="Enter a valid amount.";
+
+  return;
+
+ }
+
+ const converted=(amount/rates[from])*rates[to];
+
+ $("result").textContent=
+
+  numberFormat(amount)+" "+from+" = "+numberFormat(converted)+" "+to;
+
+}
+
+const zones={
+
+ istanbul:"Europe/Istanbul",
+
+ tehran:"Asia/Tehran",
+
+ newyork:"America/New_York",
+
+ london:"Europe/London",
+
+ tokyo:"Asia/Tokyo",
+
+ dubai:"Asia/Dubai"
+
+};
+
+function updateClocks() {
+
+ for(const [id,zone] of Object.entries(zones)) {
+
+  try {
+
+   $("clock-"+id).textContent=new Intl.DateTimeFormat("en-GB",{
+
+    timeZone:zone,
+
+    hour:"2-digit",
+
+    minute:"2-digit",
+
+    second:"2-digit",
+
+    hour12:false
+
+   }).format(new Date());
+
+  } catch(error) {
+
+   $("clock-"+id).textContent="Unavailable";
 
   }
 
-  rates=next;
-
-  const dates=rows.map(row=>row.date).filter(Boolean).sort();
-
-  rateDate=dates[dates.length-1]||"";
-
-  document.getElementById("usdPrice").textContent=fmt(getTRY("USD"))+" ₺";
-
-  document.getElementById("eurPrice").textContent=fmt(getTRY("EUR"))+" ₺";
-
-  document.getElementById("gbpPrice").textContent=fmt(getTRY("GBP"))+" ₺";
-
-  document.getElementById("rateDate").textContent=rateDate;
-
-  populateSelects();
-
-  renderMarkets();
-
-  renderFavorites();
-
-  convert();
-
-  status.textContent=(lang==="tr"?"Veriler güncellendi: ":"Rates updated: ")+rateDate;
-
-  loadChart();
-
- }catch(error){
-
-  console.error(error);
-
-  status.className="status error";
-
-  status.textContent=(lang==="tr"?"Veri alınamadı: ":"Could not load rates: ")+error.message;
-
-  document.getElementById("usdPrice").textContent="—";
-
-  document.getElementById("eurPrice").textContent="—";
-
-  document.getElementById("gbpPrice").textContent="—";
-
  }
 
 }
 
-function populateSelects(){
+document.querySelectorAll("nav button").forEach(button=>{
 
- const codes=Object.keys(rates).sort();
+ button.addEventListener("click",()=>{
 
- ["from","to","chartSelect"].forEach(id=>{
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
 
-  const select=document.getElementById(id);
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
 
-  const previous=select.value;
+  button.classList.add("active");
 
-  select.innerHTML="";
-
-  codes.forEach(code=>{
-
-   const option=document.createElement("option");
-
-   option.value=code;
-
-   option.textContent=code+" — "+(names[code]||code);
-
-   select.appendChild(option);
-
-  });
-
-  if(codes.includes(previous))select.value=previous;
+  $(button.dataset.page).classList.add("active");
 
  });
 
- document.getElementById("from").value="USD";
+});
 
- document.getElementById("to").value="TRY";
+$("refreshBtn").addEventListener("click",loadRates);
 
- if(codes.includes("USD"))document.getElementById("chartSelect").value="USD";
+$("convertBtn").addEventListener("click",convertCurrency);
 
-}
+$("amount").addEventListener("input",convertCurrency);
 
-function renderMarkets(){
+$("from").addEventListener("change",convertCurrency);
 
- const body=document.getElementById("marketRows");
+$("to").addEventListener("change",convertCurrency);
 
- const query=document.getElementById("search").value.toLowerCase();
+$("themeBtn").addEventListener("click",()=>{
 
- body.innerHTML="";
+ document.body.classList.toggle("light");
 
- Object.keys(rates).sort().filter(code=>{
+});
 
-  return (code+" "+(names[code]||"")).toLowerCase().includes(query);
+updateClocks();
 
- }).forEach(code=>{
-
-  const row=document.createElement("tr");
-
-  const value=getTRY(code);
-
-  [names[code]||code,code,value===null?"—":fmt(value)+" ₺"].forEach(text=>{
-
-   const cell=document.createElement("td");
-
-   cell.textContent=text;
-
-   row.appendChild(cell);
-
-  });
-
-  const cell=document.createElement("td");
-
-  const button=document.createElement("button");
-
-  button.className="star";
-
-  button.textContent=favorites.includes(code)?"★":"☆";
-
-  button.onclick=()=>toggleFavorite(code);
-
-  cell.appendChild(button);
-
-  row.appendChild(cell);
-
-  body.appendChild(row);
-
- });
-
-}
-
-function toggleFavorite(code){
-
- favorites=favorites.includes(code)
-
-  ?favorites.filter(item=>item!==code)
-
-  :[...favorites,code];
-
- localStorage.setItem("kf_favorites",JSON.stringify(favorites));
-
- renderMarkets();
-
- renderFavorites();
-
-}
-
-function renderFavorites(){
-
- const body=document.getElementById("favoriteRows");
-
- body.innerHTML="";
-
- const list=favorites.filter(code=>rates[code]!==undefined);
-
- if(!list.length){
-
-  body.innerHTML='<tr><td colspan="4">No favorites yet</td></tr>';
-
-  return;
-
- }
-
- list.forEach(code=>{
-
-  const row=document.createElement("tr");
-
-  [names[code]||code,code,fmt(getTRY(code))+" ₺"].forEach(text=>{
-
-   const cell=document.createElement("td");
-
-   cell.textContent=text;
-
-   row.appendChild(cell);
-
-  });
-
-  const cell=document.createElement("td");
-
-  const button=document.createElement("button");
-
-  button.textContent="Remove";
-
-  button.onclick=()=>toggleFavorite(code);
-
-  cell.appendChild(button);
-
-  row.appendChild(cell);
-
-  body.appendChild(row);
-
- });
-
-}
-
-function convert(){
-
- const amount=Number(document.getElementById("amount").value);
-
- const from=document.getElementById("from").value;
-
- const to=document.getElementById("to").value;
-
- const output=document.getElementById("conversionResult");
-
- if(!Number.isFinite(amount)||amount<0){
-
-  output.textContent="Enter a valid amount";
-
-  return;
-
- }
-
- const a=getTRY(from),b=getTRY(to);
-
- if(a===null||b===null){
-
-  output.textContent="Rate not available";
-
-  return;
-
- }
-
- output.textContent=fmt(amount)+" "+from+" = "+fmt(amount*a/b)+" "+to;
-
- document.getElementById("conversionNote").textContent=
-
-  rateDate?"Reference date: "+rateDate:"Daily reference rate";
-
-}
-
-async function loadChart(){
-
- const code=document.getElementById("chartSelect").value;
-
- const days=Number(document.getElementById("chartRange").value);
-
- const status=document.getElementById("chartStatus");
-
- if(!code||code==="TRY"){
-
-  chartValues=[];
-
-  drawChart();
-
-  status.textContent="Select a foreign currency";
-
-  return;
-
- }
-
- status.textContent="Loading chart...";
-
- const end=new Date();
-
- const start=new Date();
-
- start.setDate(start.getDate()-days);
-
- const date=d=>d.toISOString().slice(0,10);
-
- const url=API+"/rates?base=TRY&quotes="+code+
-
-  "&from="+date(start)+"&to="+date(end);
-
- try{
-
-  const rows=await fetchJSON(url);
-
-  chartValues=rows.filter(row=>row.quote===code&&Number(row.rate)>0)
-
-   .map(row=>({date:row.date,value:1/Number(row.rate)}))
-
-   .sort((a,b)=>a.date.localeCompare(b.date));
-
-  drawChart();
-
-  status.textContent=chartValues.length?
-
-   chartValues.length+" data points · "+code+"/TRY":
-
-   "No chart data found";
-
- }catch(error){
-
-  console.error(error);
-
-  chartValues=[];
-
-  drawChart();
-
-  status.textContent="Chart error: "+error.message;
-
- }
-
-}
-
-function drawChart(){
-
- const canvas=document.getElementById("priceChart");
-
- const width=canvas.clientWidth||600;
-
- const height=250;
-
- const scale=window.devicePixelRatio||1;
-
- canvas.width=Math.floor(width*scale);
-
- canvas.height=Math.floor(height*scale);
-
- const ctx=canvas.getContext("2d");
-
- ctx.setTransform(scale,0,0,scale,0,0);
-
- ctx.clearRect(0,0,width,height);
-
- const style=getComputedStyle(document.body);
-
- const muted=style.getPropertyValue("--muted").trim();
-
- const line=style.getPropertyValue("--line").trim();
-
- const blue=style.getPropertyValue("--blue").trim();
-
- if(chartValues.length<2){
-
-  ctx.fillStyle=muted;
-
-  ctx.font="14px Arial";
-
-  ctx.fillText("Waiting for chart data...",15,30);
-
-  return;
-
- }
-
- const values=chartValues.map(item=>item.value);
-
- const min=Math.min(...values);
-
- const max=Math.max(...values);
-
- const range=max-min||1;
-
- const left=55,right=15,top=20,bottom=30;
-
- ctx.strokeStyle=line;
-
- ctx.fillStyle=muted;
-
- ctx.font="11px Arial";
-
- for(let i=0;i<5;i++){
-
-  const y=top+i*(height-top-bottom)/4;
-
-  ctx.beginPath();
-
-  ctx.moveTo(left,y);
-
-  ctx.lineTo(width-right,y);
-
-  ctx.stroke();
-
-  ctx.fillText(fmt(max-i*range/4),3,y+4);
-
- }
-
- ctx.beginPath();
-
- ctx.strokeStyle=blue;
-
- ctx.lineWidth=2.5;
-
- values.forEach((value,index)=>{
-
-  const x=left+index/(values.length-1)*(width-left-right);
-
-  const y=top+(max-value)/range*(height-top-bottom);
-
-  if(index===0)ctx.moveTo(x,y);
-
-  else ctx.lineTo(x,y);
-
- });
-
- ctx.stroke();
-
- ctx.fillStyle=muted;
-
- ctx.fillText(chartValues[0].date,left,height-8);
-
- ctx.textAlign="right";
-
- ctx.fillText(chartValues[chartValues.length-1].date,width-right,height-8);
-
- ctx.textAlign="left";
-
-}
-
-document.getElementById("year").textContent=new Date().getFullYear();
-
-try{
-
- favorites=JSON.parse(localStorage.getItem("kf_favorites")||"[]");
-
-}catch(error){
-
- favorites=[];
-
-}
-
-if(localStorage.getItem("kf_theme")==="light"){
-
- document.body.classList.add("light");
-
- document.getElementById("themeBtn").textContent="🌙";
-
-}
-
-document.getElementById("chartRange").addEventListener("change",loadChart);
-
-document.getElementById("chartSelect").addEventListener("change",loadChart);
-
-document.getElementById("amount").addEventListener("input",convert);
-
-document.getElementById("from").addEventListener("change",convert);
-
-document.getElementById("to").addEventListener("change",convert);
-
-window.addEventListener("resize",drawChart);
-
-setLanguage(lang);
+setInterval(updateClocks,1000);
 
 loadRates();
 
@@ -950,4 +558,4 @@ loadRates();
 
 </body>
 
-  </html>
+</html>
