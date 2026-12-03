@@ -1068,4 +1068,50 @@ function drawChart(){
 
  const scale=window.devicePixelRatio||1;
 
- canvas.width=Math.max(1,
+ canvas.width=Math.max(1,Math.floor(width*scale));
+
+  canvas.height=Math.floor(height*scale);
+  ctx.setTransform(scale,0,0,scale);
+  ctx.clearRect(0,0,width,height);
+
+  const code=document.getElementById("chartSelect").value;
+  const points=historyData[code]||[];
+
+  if(points.length<2){
+    ctx.fillStyle="#999";
+    ctx.font="14px Arial";
+    ctx.fillText("Not enough chart data yet",12,35);
+    return;
+  }
+
+  const values=points.map(p=>Number(p.price)).filter(Number.isFinite);
+  if(values.length<2)return;
+
+  const min=Math.min(...values);
+  const max=Math.max(...values);
+  const range=max-min||1;
+  const pad=20;
+
+  ctx.beginPath();
+  ctx.strokeStyle="#55a4ff";
+  ctx.lineWidth=2;
+
+  values.forEach((value,index)=>{
+    const x=pad+(index/(values.length-1))*(width-pad*2);
+    const y=height-pad-((value-min)/range)*(height-pad*2);
+    if(index===0)ctx.moveTo(x,y);
+    else ctx.lineTo(x,y);
+  });
+
+  ctx.stroke();
+}
+
+window.addEventListener("resize",drawChart);
+setLanguage(lang);
+loadRates();
+setInterval(loadRates,120000);
+setInterval(loadNews,900000);
+
+</script>
+</body>
+</html>
